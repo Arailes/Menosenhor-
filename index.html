@@ -289,154 +289,6 @@
       min-height: 16px;
     }
 
-    /* Resilient Export Panel & Mobile Bar */
-    .export-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(196, 151, 53, 0.12);
-      border: 1px solid #C49735;
-      border-radius: 10px;
-      padding: 10px;
-    }
-    .export-panel label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #E2C275;
-      font-weight: 700;
-    }
-    .export-tip {
-      font-size: 10.5px;
-      line-height: 1.35;
-      color: #e6d7c3;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 6px 8px;
-      border-radius: 6px;
-    }
-    .btn-export-secondary {
-      background: #2c211e;
-      color: #FCF9F2;
-      border: 1px solid #C49735;
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .mobile-bar {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: #1b1412;
-      border-bottom: 1px solid #3d2c27;
-      padding: 10px 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: #FCF9F2;
-    }
-    .floating-exit {
-      display: none;
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 999;
-      background: #6E1423;
-      color: #FCF9F2;
-      border: 2px solid #C49735;
-      border-radius: 99px;
-      padding: 10px 18px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-    body.print-preview-only .sidebar,
-    body.print-preview-only .mobile-bar {
-      display: none !important;
-    }
-    body.print-preview-only .workspace {
-      margin-left: 0 !important;
-      padding: 12px 0 !important;
-    }
-    body.print-preview-only .pages-container {
-      transform: none !important;
-      zoom: 1 !important;
-    }
-    body.print-preview-only .floating-exit {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-card {
-      background: #FCF9F2;
-      color: #1E1714;
-      border: 2px solid #C49735;
-      border-radius: 14px;
-      max-width: 620px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .modal-card h3 {
-      color: #6E1423;
-      font-size: 18px;
-      margin: 0;
-    }
-    .modal-card textarea {
-      width: 100%;
-      height: 220px;
-      font-family: monospace;
-      font-size: 11px;
-      padding: 10px;
-      border: 1px solid #c9bca7;
-      border-radius: 8px;
-      background: #fff;
-      color: #1E1714;
-      resize: vertical;
-    }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-    .toast-popup {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1b1412;
-      color: #FCF9F2;
-      border: 1.5px solid #C49735;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 1100;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      display: none;
-    }
-    .toast-popup.show {
-      display: block;
-    }
-
     /* =========================================================
        PREVIEW WORKSPACE
        ========================================================= */
@@ -1060,7 +912,7 @@
         background: #FFFFFF !important;
       }
 
-      .sidebar, .mobile-bar, .toast-popup, .modal-backdrop, .floating-exit, .no-print {
+      .sidebar {
         display: none !important;
       }
 
@@ -1089,16 +941,10 @@
     }
 
     @media (max-width: 960px) {
-      .mobile-bar {
-        display: flex;
-      }
       .sidebar {
         position: static;
         width: 100%;
         min-width: 0;
-      }
-      .sidebar.mobile-collapsed {
-        display: none;
       }
       .app-shell {
         flex-direction: column;
@@ -1112,18 +958,6 @@
   </style>
 </head>
 <body>
-  <!-- BARRA SUPERIOR MOBILE -->
-  <div class="mobile-bar no-print">
-    <strong style="font-size:14px;">Caderno Cognitivo 60+</strong>
-    <div style="display:flex; gap:6px;">
-      <button class="btn btn-gold" id="btnMobilePrint" style="padding:6px 10px;">🖨️ PDF</button>
-      <button class="btn btn-outline" id="btnMobileMenu" style="padding:6px 10px;">☰ Menu</button>
-    </div>
-  </div>
-
-  <!-- BOTÃO FLUTUANTE PARA SAIR DO MODO IMPRESSÃO -->
-  <button class="floating-exit no-print" id="btnExitPrintMode">← Voltar ao Editor</button>
-
   <div class="app-shell">
     <!-- SIDEBAR DE CONTROLE (OCULTA NA IMPRESSÃO) -->
     <aside class="sidebar">
@@ -1164,25 +998,21 @@
         <input type="text" id="inputSubtitle" value="250 Atividades Práticas e Divertidas • Letras Grandes" placeholder="Subtítulo" />
         <input type="text" id="inputBrand" value="Edição Completa • Envelhecimento Saudável" placeholder="Marca / Rodapé" />
       </div>
-      <div class="export-panel">
-        <label>Exportar / Imprimir (A4)</label>
-        <button class="btn btn-print" id="btnPrintPDF">
-          🖨️ Imprimir / Salvar PDF (A4)
-        </button>
-        <button class="btn btn-gold" id="btnDownloadHTML" style="width:100%;">
-          💾 Baixar HTML Pronto (Recomendado)
-        </button>
-        <button class="btn btn-export-secondary" id="btnOpenNewTab">
-          ↗ Abrir em Nova Guia (Impressão)
-        </button>
-        <button class="btn btn-export-secondary" id="btnCopyHTML">
-          📋 Copiar Código HTML
-        </button>
-        <button class="btn btn-export-secondary" id="btnTogglePrintMode">
-          👁️ Modo Impressão (Ocultar Painel)
-        </button>
-        <div class="export-tip">
-          <strong>Dica PDF:</strong> Em navegadores/desktop, ative <em>"Gráficos de segundo plano"</em>, <em>"Margens: Nenhuma"</em> e escala <em>100%</em>. No iPhone, use <em>Compartilhar → Opções → PDF</em>.
+
+      <div class="control-group">
+        <label>Semente (Seed Determinística)</label>
+        <div class="seed-row">
+          <input type="number" id="inputSeed" value="2026" />
+          <button class="btn btn-gold" id="btnNewSeed" title="Gerar nova combinação">🎲 Nova</button>
+          <button class="btn btn-outline" id="btnRebuild" title="Aplicar seed">OK</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Modo de Impressão</label>
+        <div class="segmented">
+          <button type="button" id="btnThemeColor" class="active">Colorido Editorial</button>
+          <button type="button" id="btnThemeBW">Econômico P&amp;B</button>
         </div>
       </div>
 
@@ -1241,22 +1071,6 @@
       </div>
     </main>
   </div>
-
-  <!-- MODAL DE STATUS / CÓPIA DE HTML -->
-  <div class="modal-backdrop no-print" id="exportModal">
-    <div class="modal-card">
-      <h3 id="modalTitle">Exportar / Imprimir</h3>
-      <p id="modalDesc" style="font-size:13px; line-height:1.45;"></p>
-      <textarea id="modalTextarea" readonly style="display:none;"></textarea>
-      <div class="modal-actions">
-        <button class="btn btn-gold" id="btnModalCopy" style="display:none;">Copiar Tudo</button>
-        <button class="btn btn-outline" id="btnModalClose" style="color:#1E1714; border-color:#8c7b6b;">Fechar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST DE FEEDBACK -->
-  <div class="toast-popup no-print" id="toastPopup"></div>
 
   <script>
     /* =========================================================================
@@ -2863,204 +2677,6 @@
     });
 
     window.addEventListener('load', buildWorkbook);
-
-    /* =========================================================================
-       8. SISTEMA RESILIENTE DE IMPRESSÃO, DOWNLOAD E EXPORTAÇÃO (A4)
-       ========================================================================= */
-    function showToast(msg) {
-      const t = document.getElementById('toastPopup');
-      if (!t) return;
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 4000);
-    }
-
-    function openModal(title, desc, htmlCode = '') {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalDesc').innerHTML = desc;
-      const ta = document.getElementById('modalTextarea');
-      const copyBtn = document.getElementById('btnModalCopy');
-      if (htmlCode) {
-        ta.value = htmlCode;
-        ta.style.display = 'block';
-        copyBtn.style.display = 'inline-flex';
-      } else {
-        ta.style.display = 'none';
-        copyBtn.style.display = 'none';
-      }
-      document.getElementById('exportModal').classList.add('open');
-    }
-
-    document.getElementById('btnModalClose').addEventListener('click', () => {
-      document.getElementById('exportModal').classList.remove('open');
-    });
-
-    function copyTextFallback(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast('✅ Código HTML copiado para a área de transferência!'),
-          () => legacyCopy(text)
-        );
-      } else {
-        legacyCopy(text);
-      }
-    }
-
-    function legacyCopy(text) {
-      try {
-        const ta = document.getElementById('modalTextarea');
-        ta.style.display = 'block';
-        ta.value = text;
-        ta.focus();
-        ta.select();
-        const ok = document.execCommand('copy');
-        showToast(ok ? '✅ Código HTML copiado!' : 'Selecione o texto e pressione Ctrl+C / Copiar.');
-      } catch (e) {
-        showToast('Selecione o texto manualmente e copie.');
-      }
-    }
-
-    document.getElementById('btnModalCopy').addEventListener('click', () => {
-      copyTextFallback(document.getElementById('modalTextarea').value);
-    });
-
-    function buildFrozenPrintableHTML() {
-      const styleTag = document.querySelector('style').innerHTML;
-      const bodyClasses = document.body.className.replace('print-preview-only', '').trim();
-      const visiblePages = Array.from(document.querySelectorAll('.a4-page'))
-        .filter(p => !p.classList.contains('hidden-filter'))
-        .map(p => p.outerHTML)
-        .join('\n');
-
-      return `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${state.title} — Versão para Impressão A4</title>
-  <style>
-    ${styleTag}
-    body { background: #e9e2d6; padding: 0; margin: 0; }
-    .frozen-bar {
-      position: sticky; top: 0; z-index: 999; background: #1b1412; color: #FCF9F2;
-      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 10px; border-bottom: 2px solid #C49735;
-      font-family: Arial, sans-serif;
-    }
-    .frozen-bar button {
-      background: linear-gradient(135deg, #8d1f32, #6E1423); color: #FCF9F2;
-      border: 1.5px solid #C49735; border-radius: 8px; padding: 10px 18px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .frozen-pages {
-      display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 10px 40px;
-    }
-    @media print {
-      .frozen-bar { display: none !important; }
-      body { background: #FFFFFF !important; }
-      .frozen-pages { display: block !important; padding: 0 !important; gap: 0 !important; }
-    }
-  </style>
-</head>
-<body class="${bodyClasses}">
-  <div class="frozen-bar no-print">
-    <div>
-      <strong>${state.title}</strong> — Seed #${state.seed}<br/>
-      <span style="font-size:12px;color:#e6d7c3;">Ative "Gráficos de segundo plano", "Margens: Nenhuma" e escala 100%. No iPhone: Compartilhar → Opções → PDF.</span>
-    </div>
-    <button onclick="try{window.focus();window.print();}catch(e){alert('Use Ctrl+P ou Compartilhar -> PDF');}">🖨️ Imprimir / Salvar PDF</button>
-  </div>
-  <div class="frozen-pages">
-    ${visiblePages}
-  </div>
-</body>
-</html>`;
-    }
-
-    function triggerPrintSafe() {
-      try {
-        window.focus();
-        window.print();
-      } catch (e) {
-        // Fallback handled below
-      }
-      openModal(
-        '🖨️ Impressão / Salvar como PDF',
-        'A janela de impressão foi acionada.<br/><br/>' +
-        '<strong>Não abriu nada?</strong> Alguns aplicativos e visualizadores internos bloqueiam o comando <code>window.print()</code>. Nesse caso, use uma das alternativas que funcionam em qualquer celular ou computador:<br/>' +
-        '• <strong>Baixar HTML Pronto (Recomendado)</strong> e abrir no Chrome/Safari.<br/>' +
-        '• <strong>Abrir em Nova Guia</strong>.<br/>' +
-        '• <strong>Modo Impressão</strong> + <code>Ctrl+P</code> / <code>Cmd+P</code> (ou no iPhone: <em>Compartilhar → Opções → PDF</em>).'
-      );
-    }
-
-    document.getElementById('btnPrintPDF').addEventListener('click', triggerPrintSafe);
-    document.getElementById('btnMobilePrint').addEventListener('click', triggerPrintSafe);
-
-    document.getElementById('btnDownloadHTML').addEventListener('click', () => {
-      try {
-        const html = buildFrozenPrintableHTML();
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'caderno_estimulacao_cognitiva_60_mais.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        showToast('✅ Download iniciado! Abra o arquivo no Chrome ou Safari para salvar em PDF.');
-      } catch (err) {
-        const html = buildFrozenPrintableHTML();
-        openModal(
-          'Download bloqueado neste visualizador',
-          'Copie o código HTML pronto abaixo, salve como <code>caderno_60_mais.html</code> e abra no navegador para imprimir em PDF:',
-          html
-        );
-      }
-    });
-
-    document.getElementById('btnOpenNewTab').addEventListener('click', () => {
-      try {
-        const html = buildFrozenPrintableHTML();
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          openModal(
-            'Pop-up bloqueado',
-            'O navegador impediu abrir uma nova guia automaticamente. Permita pop-ups ou clique em <strong>Baixar HTML Pronto</strong>.'
-          );
-        } else {
-          showToast('↗ Aberto em nova guia pronta para imprimir!');
-        }
-      } catch (err) {
-        showToast('Use o botão "Baixar HTML Pronto" ou "Copiar Código HTML".');
-      }
-    });
-
-    document.getElementById('btnCopyHTML').addEventListener('click', () => {
-      const html = buildFrozenPrintableHTML();
-      openModal(
-        '📋 Copiar Código HTML Pronto',
-        'Clique em <strong>Copiar Tudo</strong> abaixo para salvar seu caderno pronto para impressão A4 fora do editor:',
-        html
-      );
-    });
-
-    document.getElementById('btnTogglePrintMode').addEventListener('click', () => {
-      document.body.classList.add('print-preview-only');
-      showToast('Modo Impressão ativado (100%). Pressione Ctrl+P / Cmd+P ou Compartilhar → PDF.');
-    });
-
-    document.getElementById('btnExitPrintMode').addEventListener('click', () => {
-      document.body.classList.remove('print-preview-only');
-    });
-
-    document.getElementById('btnMobileMenu').addEventListener('click', () => {
-      document.querySelector('.sidebar').classList.toggle('mobile-collapsed');
-    });
   </script>
 </body>
 </html>
