@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador — Caderno de Estimulação Cognitiva 60+ (250 Atividades + Gabarito)</title>
+  <!-- Google Fonts: Playfair Display & Atkinson Hyperlegible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & EDITORIAL THEME (CREME + BORDÔ + DOURADO)
+       ========================================================= */
+    :root {
+      --bg-app: #231b19;
+      --bg-sidebar: #1b1412;
+      --sidebar-border: #3d2c27;
+      --sidebar-text: #f5eee1;
+      --sidebar-muted: #c2b0a0;
+
+      /* Editorial Page Palette (Colorido) */
+      --page-bg: #FCF9F2;
+      --primary: #6E1423;
+      --primary-light: #8d1f32;
+      --gold: #C49735;
+      --gold-light: #E2C275;
+      --gold-soft: #FBF4E4;
+      --text-main: #1E1714;
+      --text-muted: #5A4B42;
+      --surface: #F5EEE1;
+      --surface-alt: #EFE5D3;
+      --border-soft: #DFD1B8;
+      --accent-green: #2E6F40;
+      --accent-blue: #1D4E89;
+      --shadow-page: 0 12px 35px rgba(0, 0, 0, 0.45);
+      --zoom: 0.72;
+    }
+
+    /* Economic B&W Print Mode */
+    body.theme-bw {
+      --page-bg: #FFFFFF;
+      --primary: #111111;
+      --primary-light: #333333;
+      --gold: #444444;
+      --gold-light: #777777;
+      --gold-soft: #F4F4F4;
+      --text-main: #000000;
+      --text-muted: #444444;
+      --surface: #F2F2F2;
+      --surface-alt: #E8E8E8;
+      --border-soft: #BDBDBD;
+      --accent-green: #222222;
+      --accent-blue: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Atkinson Hyperlegible', 'Nunito', Verdana, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* =========================================================
+       CONTROL PANEL SIDEBAR (HIDDEN ON PRINT)
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 320px;
+      min-width: 320px;
+      background: var(--bg-sidebar);
+      color: var(--sidebar-text);
+      border-right: 1px solid var(--sidebar-border);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid var(--sidebar-border);
+      padding-bottom: 12px;
+    }
+
+    .sidebar-brand .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #C49735, #E2C275);
+      color: #1b1412;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 18px;
+      line-height: 1.25;
+      color: #FCF9F2;
+    }
+
+    .sidebar-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 16px;
+      color: #E2C275;
+    }
+
+    .stat-card span {
+      font-size: 10.5px;
+      color: var(--sidebar-muted);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #E2C275;
+      font-weight: 700;
+    }
+
+    .sidebar input[type="text"],
+    .sidebar input[type="number"],
+    .sidebar select {
+      width: 100%;
+      background: #2c211e;
+      color: #FCF9F2;
+      border: 1px solid #4e3932;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sidebar input:focus,
+    .sidebar select:focus {
+      border-color: #C49735;
+    }
+
+    .seed-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: transform 0.12s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C49735, #E2C275);
+      color: #1b1412;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #8d1f32, #6E1423);
+      color: #FCF9F2;
+      border: 1px solid #C49735;
+      padding: 12px;
+      font-size: 14px;
+      width: 100%;
+      box-shadow: 0 4px 14px rgba(110, 20, 35, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #f5eee1;
+      border: 1px solid #59433b;
+      padding: 6px 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #f5eee1;
+      padding: 3px 0;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #C49735;
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .segmented button {
+      background: #2c211e;
+      color: #d6c5b3;
+      border: 1px solid #4e3932;
+      border-radius: 7px;
+      padding: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #C49735;
+      color: #1b1412;
+      border-color: #E2C275;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: #C49735;
+    }
+
+    .status-toast {
+      font-size: 11.5px;
+      color: #a9e3b8;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    /* Resilient Export Panel & Mobile Bar */
+    .export-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(196, 151, 53, 0.12);
+      border: 1px solid #C49735;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .export-panel label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #E2C275;
+      font-weight: 700;
+    }
+    .export-tip {
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #e6d7c3;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .btn-export-secondary {
+      background: #2c211e;
+      color: #FCF9F2;
+      border: 1px solid #C49735;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: #1b1412;
+      border-bottom: 1px solid #3d2c27;
+      padding: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #FCF9F2;
+    }
+    .floating-exit {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 999;
+      background: #6E1423;
+      color: #FCF9F2;
+      border: 2px solid #C49735;
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    body.print-preview-only .sidebar,
+    body.print-preview-only .mobile-bar {
+      display: none !important;
+    }
+    body.print-preview-only .workspace {
+      margin-left: 0 !important;
+      padding: 12px 0 !important;
+    }
+    body.print-preview-only .pages-container {
+      transform: none !important;
+      zoom: 1 !important;
+    }
+    body.print-preview-only .floating-exit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #FCF9F2;
+      color: #1E1714;
+      border: 2px solid #C49735;
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-card h3 {
+      color: #6E1423;
+      font-size: 18px;
+      margin: 0;
+    }
+    .modal-card textarea {
+      width: 100%;
+      height: 220px;
+      font-family: monospace;
+      font-size: 11px;
+      padding: 10px;
+      border: 1px solid #c9bca7;
+      border-radius: 8px;
+      background: #fff;
+      color: #1E1714;
+      resize: vertical;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .toast-popup {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b1412;
+      color: #FCF9F2;
+      border: 1.5px solid #C49735;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 1100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+    .toast-popup.show {
+      display: block;
+    }
+
+    /* =========================================================
+       PREVIEW WORKSPACE
+       ========================================================= */
+    .workspace {
+      margin-left: 320px;
+      flex: 1;
+      padding: 28px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      transform: scale(var(--zoom));
+      transform-origin: top center;
+      width: 210mm;
+    }
+
+    /* =========================================================
+       EXACT A4 PAGE LAYOUT (210mm x 297mm)
+       ========================================================= */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--page-bg);
+      color: var(--text-main);
+      box-shadow: var(--shadow-page);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12mm 14mm 12mm 14mm;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    body.mirror-margins .a4-page.is-odd {
+      padding-left: 18mm;
+      padding-right: 11mm;
+    }
+
+    body.mirror-margins .a4-page.is-even {
+      padding-left: 11mm;
+      padding-right: 18mm;
+    }
+
+    .a4-page.hidden-filter {
+      display: none !important;
+    }
+
+    /* Page Header & Footer */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 3mm;
+      margin-bottom: 4mm;
+      font-size: 9.5pt;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .page-header .mod-pill {
+      background: var(--primary);
+      color: #FCF9F2;
+      padding: 1.2mm 3.5mm;
+      border-radius: 99px;
+      font-size: 8.5pt;
+      letter-spacing: 0.05em;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4mm;
+      min-height: 0;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 2.5mm;
+      margin-top: 3mm;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .page-footer .page-num {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      padding: 1mm 3.5mm;
+      border-radius: 99px;
+      border: 1px solid var(--gold-light);
+    }
+
+    /* =========================================================
+       COVER, INTRO & DIVIDER PAGES
+       ========================================================= */
+    .cover-page {
+      padding: 10mm;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--gold-light);
+    }
+
+    .cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold);
+      outline: 1.5px solid var(--primary);
+      outline-offset: -5mm;
+      padding: 12mm 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      background: var(--page-bg);
+    }
+
+    .cover-ribbon-top {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      color: #1E1714;
+      font-weight: 700;
+      font-size: 11pt;
+      letter-spacing: 0.14em;
+      padding: 2.2mm 10mm;
+      border-radius: 2mm;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-size: 42pt;
+      line-height: 1.05;
+      color: var(--primary);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-top: 4mm;
+    }
+
+    .cover-badge-60 {
+      background: var(--primary);
+      color: #FCF9F2;
+      border: 2.5px solid var(--gold-light);
+      padding: 3mm 14mm;
+      border-radius: 99px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(110, 20, 35, 0.25);
+    }
+
+    .cover-badge-60 .big {
+      font-family: 'Playfair Display', serif;
+      font-size: 40pt;
+      font-weight: 800;
+      line-height: 1;
+      color: #E2C275;
+    }
+
+    .cover-badge-60 .small {
+      font-size: 11pt;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+      margin-top: 1mm;
+    }
+
+    .cover-seal-250 {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #E2C275;
+      border: 3px solid var(--gold);
+      border-radius: 99px;
+      padding: 3.5mm 10mm;
+      font-weight: 700;
+      font-size: 18pt;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-modules-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 4mm;
+      padding: 4mm 6mm;
+      text-align: left;
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .cover-bottom-bar {
+      background: var(--primary);
+      color: #FCF9F2;
+      width: 100%;
+      padding: 3mm;
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-radius: 2mm;
+    }
+
+    .module-divider {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      border: 3px double var(--gold);
+      border-radius: 5mm;
+      padding: 14mm 10mm;
+      background: var(--gold-soft);
+      gap: 7mm;
+    }
+
+    .module-divider .roman {
+      font-size: 16pt;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .module-divider h2 {
+      font-size: 32pt;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .module-divider .range-badge {
+      background: var(--primary);
+      color: #FCF9F2;
+      padding: 2mm 8mm;
+      border-radius: 99px;
+      font-size: 12pt;
+      font-weight: 700;
+    }
+
+    .module-divider .mod-desc {
+      font-size: 13pt;
+      line-height: 1.5;
+      color: var(--text-main);
+      max-width: 145mm;
+    }
+
+    .module-divider .mod-bullets {
+      text-align: left;
+      background: var(--page-bg);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 4mm;
+      padding: 6mm 9mm;
+      width: 100%;
+      max-width: 145mm;
+      font-size: 12.5pt;
+      line-height: 1.75;
+    }
+
+    .mandala-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5mm;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 4mm;
+      padding: 6mm;
+    }
+
+    /* =========================================================
+       ACTIVITY CARD COMPONENT (HIGH LEGIBILITY 60+)
+       ========================================================= */
+    .activity-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 4mm;
+      padding: 4.5mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .activity-card.compact {
+      flex: 0 0 auto;
+    }
+
+    .act-head {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      border-bottom: 1.5px solid var(--surface-alt);
+      padding-bottom: 2.2mm;
+    }
+
+    .act-num {
+      background: var(--primary);
+      color: #FCF9F2;
+      font-weight: 700;
+      font-size: 11.5pt;
+      padding: 1.5mm 3.8mm;
+      border-radius: 2mm;
+      flex-shrink: 0;
+    }
+
+    .act-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .act-inst {
+      font-size: 12pt;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .scene-box {
+      width: 100%;
+      border: 2px solid var(--gold);
+      border-radius: 3mm;
+      overflow: hidden;
+      background: #fdfbf7;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      font-size: 12pt;
+    }
+
+    .q-item {
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      padding: 2.5mm 3.5mm;
+      border-radius: 1.5mm;
+    }
+
+    .q-item .opts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2mm;
+      margin-top: 1.5mm;
+      font-size: 11.5pt;
+    }
+
+    .write-line {
+      border-bottom: 1.5px solid var(--text-muted);
+      height: 8mm;
+      width: 100%;
+    }
+
+    /* Word Search Grid */
+    .ws-layout {
+      display: grid;
+      grid-template-columns: 1fr 48mm;
+      gap: 4mm;
+      align-items: start;
+    }
+
+    .ws-grid {
+      display: grid;
+      border: 2px solid var(--primary);
+      background: #FFFFFF;
+    }
+
+    .ws-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13pt;
+      border: 0.5px solid #e0d6c7;
+      color: var(--text-main);
+    }
+
+    .ws-words {
+      background: var(--surface);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 3mm;
+      padding: 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .ws-word-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary);
+      padding: 1.5mm 2.5mm;
+      font-size: 11.5pt;
+      font-weight: 700;
+      border-radius: 1.5mm;
+    }
+
+    /* Sudoku Grids */
+    .sudoku-grid {
+      display: grid;
+      border: 2.5px solid var(--primary);
+      margin: 0 auto;
+      background: #FFFFFF;
+    }
+
+    .sudoku-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0.7px solid #c9bca7;
+      font-weight: 700;
+      color: var(--primary);
+      aspect-ratio: 1 / 1;
+    }
+
+    .sudoku-cell.given {
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    /* Odd-One-Out Grid */
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+    }
+
+    .odd-cell {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3mm;
+      padding: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Clocks Grid */
+    .clock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .clock-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3mm;
+      padding: 3mm;
+      text-align: center;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    /* Answer Key Compact Layout */
+    .ans-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8mm;
+    }
+
+    .ans-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm;
+    }
+
+    .ans-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--primary);
+      border-radius: 1.5mm;
+      padding: 2mm 2.5mm;
+      font-size: 8.8pt;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .ans-card strong.num {
+      color: var(--primary);
+      font-size: 9.2pt;
+    }
+
+    /* Fillable Lines for About Me / ID */
+    .id-box {
+      border: 1.5px solid var(--gold-light);
+      background: #FFFFFF;
+      border-radius: 3.5mm;
+      padding: 4.5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .id-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 3mm;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .id-field span.line {
+      flex: 1;
+      border-bottom: 1.5px solid var(--text-muted);
+      height: 6mm;
+    }
+
+    /* TOC Table */
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+    }
+
+    .toc-table th {
+      background: var(--primary);
+      color: #FCF9F2;
+      padding: 2.8mm;
+      text-align: left;
+    }
+
+    .toc-table td {
+      padding: 2.8mm;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .toc-table tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    /* Crossword */
+    .cw-grid {
+      display: grid;
+      gap: 0;
+      border: 2px solid var(--primary);
+      margin: 0 auto;
+    }
+
+    .cw-cell {
+      aspect-ratio: 1 / 1;
+      border: 0.7px solid #8c7b6b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 12pt;
+    }
+
+    .cw-cell.black {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .cw-cell .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 6.5pt;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       PRINT STYLES (EXACT A4 PORTRAIT)
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body, .app-shell, .workspace, .pages-container {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        zoom: 1 !important;
+        background: #FFFFFF !important;
+      }
+
+      .sidebar, .mobile-bar, .toast-popup, .modal-backdrop, .floating-exit, .no-print {
+        display: none !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 296.2mm !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .a4-page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .a4-page.hidden-filter {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .mobile-bar {
+        display: flex;
+      }
+      .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+      }
+      .sidebar.mobile-collapsed {
+        display: none;
+      }
+      .app-shell {
+        flex-direction: column;
+      }
+      .workspace {
+        margin-left: 0;
+        padding: 12px 6px;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRA SUPERIOR MOBILE -->
+  <div class="mobile-bar no-print">
+    <strong style="font-size:14px;">Caderno Cognitivo 60+</strong>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-gold" id="btnMobilePrint" style="padding:6px 10px;">🖨️ PDF</button>
+      <button class="btn btn-outline" id="btnMobileMenu" style="padding:6px 10px;">☰ Menu</button>
+    </div>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE PARA SAIR DO MODO IMPRESSÃO -->
+  <button class="floating-exit no-print" id="btnExitPrintMode">← Voltar ao Editor</button>
+
+  <div class="app-shell">
+    <!-- SIDEBAR DE CONTROLE (OCULTA NA IMPRESSÃO) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="badge">Motor A4 • PDF Pronto</span>
+        <h1>Caderno Cognitivo 60+</h1>
+        <p style="font-size:11.5px; color:var(--sidebar-muted); margin-top:3px;">
+          Gerador determinístico de 250 atividades + gabarito sincronizado
+        </p>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <strong id="statActivities">250</strong>
+          <span>Atividades</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statPages">—</strong>
+          <span>Páginas A4</span>
+        </div>
+        <div class="stat-card">
+          <strong>5 × 50</strong>
+          <span>Módulos</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statStatus">Sinc.</strong>
+          <span>Gabarito</span>
+        </div>
+      </div>
+
+      <button class="btn btn-print" onclick="window.print()">
+        🖨️ Imprimir / Salvar PDF (A4)
+      </button>
+
+      <div class="control-group">
+        <label>Personalização Editorial</label>
+        <input type="text" id="inputTitle" value="Estimulação Cognitiva 60+" placeholder="Título do Caderno" />
+        <input type="text" id="inputSubtitle" value="250 Atividades Práticas e Divertidas • Letras Grandes" placeholder="Subtítulo" />
+        <input type="text" id="inputBrand" value="Edição Completa • Envelhecimento Saudável" placeholder="Marca / Rodapé" />
+      </div>
+      <div class="export-panel">
+        <label>Exportar / Imprimir (A4)</label>
+        <button class="btn btn-print" id="btnPrintPDF">
+          🖨️ Imprimir / Salvar PDF (A4)
+        </button>
+        <button class="btn btn-gold" id="btnDownloadHTML" style="width:100%;">
+          💾 Baixar HTML Pronto (Recomendado)
+        </button>
+        <button class="btn btn-export-secondary" id="btnOpenNewTab">
+          ↗ Abrir em Nova Guia (Impressão)
+        </button>
+        <button class="btn btn-export-secondary" id="btnCopyHTML">
+          📋 Copiar Código HTML
+        </button>
+        <button class="btn btn-export-secondary" id="btnTogglePrintMode">
+          👁️ Modo Impressão (Ocultar Painel)
+        </button>
+        <div class="export-tip">
+          <strong>Dica PDF:</strong> Em navegadores/desktop, ative <em>"Gráficos de segundo plano"</em>, <em>"Margens: Nenhuma"</em> e escala <em>100%</em>. No iPhone, use <em>Compartilhar → Opções → PDF</em>.
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Opções de Encadernação e Seções</label>
+        <label class="toggle-row">
+          <span>Margem Espiral (Frente/Verso)</span>
+          <input type="checkbox" id="chkMirror" />
+        </label>
+        <label class="toggle-row">
+          <span>Incluir 5 Mandalas</span>
+          <input type="checkbox" id="chkMandalas" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Incluir Gabarito Completo</span>
+          <input type="checkbox" id="chkAnswers" checked />
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label>Filtro de Visualização / Impressão</label>
+        <select id="selectFilter">
+          <option value="all">Caderno Completo</option>
+          <option value="intro">Capa + Guia + Sobre Mim + Sumário</option>
+          <option value="mod1">Módulo I (#001–#050)</option>
+          <option value="mod2">Módulo II (#051–#100)</option>
+          <option value="mod3">Módulo III (#101–#150)</option>
+          <option value="mod4">Módulo IV (#151–#200)</option>
+          <option value="mod5">Módulo V (#201–#250)</option>
+          <option value="answers">Somente Gabarito</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Ir para Atividade (#001–#250)</label>
+        <div class="seed-row">
+          <input type="number" id="inputJump" min="1" max="250" placeholder="Ex: 151" />
+          <button class="btn btn-outline" id="btnJump">Ir</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Zoom da Pré-visualização: <span id="zoomLabel">72%</span></label>
+        <div class="zoom-row">
+          <input type="range" id="inputZoom" min="45" max="110" value="72" />
+        </div>
+      </div>
+
+      <div class="status-toast" id="statusToast">Pronto para exportar em PDF A4.</div>
+    </aside>
+
+    <!-- ÁREA DE PRÉ-VISUALIZAÇÃO A4 -->
+    <main class="workspace">
+      <div class="pages-container" id="pagesContainer">
+        <!-- Todas as páginas A4 são renderizadas aqui pelo motor JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE STATUS / CÓPIA DE HTML -->
+  <div class="modal-backdrop no-print" id="exportModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Exportar / Imprimir</h3>
+      <p id="modalDesc" style="font-size:13px; line-height:1.45;"></p>
+      <textarea id="modalTextarea" readonly style="display:none;"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btnModalCopy" style="display:none;">Copiar Tudo</button>
+        <button class="btn btn-outline" id="btnModalClose" style="color:#1E1714; border-color:#8c7b6b;">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div class="toast-popup no-print" id="toastPopup"></div>
+
+  <script>
+    /* =========================================================================
+       1. PRNG DETERMINÍSTICO (Mulberry32) & UTILITÁRIOS
+       ========================================================================= */
+    function createPRNG(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(rng, min, max) {
+      return Math.floor(rng() * (max - min + 1)) + min;
+    }
+
+    function pick(rng, arr) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function shuffle(rng, arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pad3(n) {
+      return String(n).padStart(3, '0');
+    }
+
+    function el(tag, attrs = {}, html = '') {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'class') node.className = v;
+        else if (k === 'style') node.setAttribute('style', v);
+        else node.setAttribute(k, v);
+      }
+      if (html) node.innerHTML = html;
+      return node;
+    }
+
+    /* =========================================================================
+       2. ESTADO GLOBAL & CONFIGURAÇÕES
+       ========================================================================= */
+    const state = {
+      title: 'Estimulação Cognitiva 60+',
+      subtitle: '250 Atividades Práticas e Divertidas • Letras Grandes',
+      brand: 'Edição Completa • Envelhecimento Saudável',
+      seed: 2026,
+      includeMandalas: true,
+      includeAnswers: true,
+      answers: [] // { num, module, short, html }
+    };
+
+    const MODULE_META = [
+      {
+        id: 'mod1', roman: 'MÓDULO I', title: 'Memória e Percepção Visual', range: '#001 a #050',
+        desc: 'Exercícios acolhedores para ativar a memória de curto prazo, a observação de detalhes, o reconhecimento de formas e a associação lógica.',
+        bullets: [
+          '• 10 Cenas Ilustradas de Observação e Perguntas de Memória (#001–#010)',
+          '• 10 Desafios de Formas Geométricas e Cores (#011–#020)',
+          '• 10 Listas de Compras e Itens do Cotidiano Brasileiro (#021–#030)',
+          '• 10 Associações de Pares e Sombras (#031–#040)',
+          '• 10 Decodificações de Símbolos por Números (#041–#050)'
+        ]
+      },
+      {
+        id: 'mod2', roman: 'MÓDULO II', title: 'Atenção e Concentração', range: '#051 a #100',
+        desc: 'Desafios visuais com letras ampliadas para treinar o foco seletivo, a percepção de diferenças sutis e a leitura de horas.',
+        bullets: [
+          '• 15 Jogos de "Encontre a Figura Diferente" em SVG (#051–#065)',
+          '• 15 Caça-Palavras Temáticos Grandes (Horizontal e Vertical) (#066–#080)',
+          '• 10 Exercícios com Relógios Analógicos em SVG (#081–#090)',
+          '• 10 Grades de Atenção Seletiva e Cancelamento (#091–#100)'
+        ]
+      },
+      {
+        id: 'mod3', roman: 'MÓDULO III', title: 'Linguagem e Conhecimentos Gerais', range: '#101 a #150',
+        desc: 'Atividades prazerosas que celebram a memória cultural brasileira, o vocabulário, a expressão verbal e o raciocínio semântico.',
+        bullets: [
+          '• 12 Desafios de Ditados Populares Brasileiros (#101–#112)',
+          '• 12 Tabelas de Acrósticos / Stop Cognitivo (#113–#124)',
+          '• 10 Palavras Cruzadas Simples com Cruzamentos Válidos (#125–#134)',
+          '• 8 Anagramas com Dicas Temáticas (#135–#142)',
+          '• 8 Exercícios de Palavra Intrusa e Antônimos (#143–#150)'
+        ]
+      },
+      {
+        id: 'mod4', roman: 'MÓDULO IV', title: 'Raciocínio Lógico e Cálculo', range: '#151 a #200',
+        desc: 'Progressão gradual de Sudokus adaptados, sequências numéricas e situações práticas do dia a dia em Reais e medidas simples.',
+        bullets: [
+          '• 12 Sudokus 4×4 — Nível Iniciante (#151–#162)',
+          '• 12 Sudokus 6×6 — Nível Intermediário (#163–#174)',
+          '• 6 Sudokus 9×9 — Nível Desafio com Pistas Generosas (#175–#180)',
+          '• 10 Sequências Numéricas e Lógicas (#181–#190)',
+          '• 10 Cálculos Práticos e Operações com Lacunas (#191–#200)'
+        ]
+      },
+      {
+        id: 'mod5', roman: 'MÓDULO V', title: 'Coordenação Motora e Funções Executivas', range: '#201 a #250',
+        desc: 'Estímulo visuoespacial, planejamento de tarefas cotidianas e traçados amplos para firmeza e controle motor.',
+        bullets: [
+          '• 12 Labirintos Vetoriais em SVG (#201–#212)',
+          '• 12 Desenhos de Ligue os Pontos Numerados (#213–#224)',
+          '• 10 Desafios de Simetria em Grade Quadriculada (#225–#234)',
+          '• 8 Folhas de Tracejados e Caligrafia Motora (#235–#242)',
+          '• 8 Exercícios de Ordenação de Tarefas e Coordenadas (#243–#250)'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. BANCOS RICOS EM PORTUGUÊS BRASILEIRO
+       ========================================================================= */
+    const SCENE_THEMES = [
+      { name: 'Fundo do Mar', bg: '#E3F4FB', ground: '#EED9B7', items: ['peixe', 'estrela', 'bolha', 'concha'] },
+      { name: 'Jardim Florido', bg: '#EAF6EA', ground: '#CBE6C3', items: ['flor', 'borboleta', 'sol', 'nuvem'] },
+      { name: 'Feira de Frutas', bg: '#FFF7E6', ground: '#F2DEC1', items: ['maca', 'laranja', 'banana', 'cesta'] },
+      { name: 'Fazendinha', bg: '#E8F3FF', ground: '#B9E2A8', items: ['casa', 'arvore', 'nuvem', 'sol'] },
+      { name: 'Céu Estrelado', bg: '#1D2944', ground: '#2A3A5E', items: ['estrela_ceu', 'lua', 'nuvem_esc', 'balao'] },
+      { name: 'Praia Tropical', bg: '#DDF3FC', ground: '#F6E2B3', items: ['sol', 'barco', 'nuvem', 'estrela'] },
+      { name: 'Sala Acolhedora', bg: '#F7F0E6', ground: '#DFCCB4', items: ['quadro', 'flor', 'xicara', 'livro'] },
+      { name: 'Café da Manhã', bg: '#FDF3E7', ground: '#E8D5BC', items: ['xicara', 'pao', 'maca', 'flor'] },
+      { name: 'Parque da Cidade', bg: '#E4F5F0', ground: '#C2E3BA', items: ['arvore', 'flor', 'borboleta', 'sol'] },
+      { name: 'Horta Caseira', bg: '#EEF7E8', ground: '#D5B895', items: ['cenoura', 'flor', 'sol', 'nuvem'] }
+    ];
+
+    const ITEM_LABELS = {
+      peixe: 'peixes', estrela: 'estrelas-do-mar', bolha: 'bolhas', concha: 'conchas',
+      flor: 'flores', borboleta: 'borboletas', sol: 'sóis', nuvem: 'nuvens',
+      maca: 'maçãs', laranja: 'laranjas', banana: 'bananas', cesta: 'cestas',
+      casa: 'casinhas', arvore: 'árvores', estrela_ceu: 'estrelas', lua: 'luas',
+      nuvem_esc: 'nuvens', balao: 'balões', barco: 'barquinhos', quadro: 'quadros',
+      xicara: 'xícaras', livro: 'livros', pao: 'pãezinhos', cenoura: 'cenouras'
+    };
+
+    const SHAPES_DB = [
+      { id: 'circle', name: 'Círculo', sides: 0, draw: (c) => `<circle cx="30" cy="30" r="22" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'triangle', name: 'Triângulo', sides: 3, draw: (c) => `<polygon points="30,8 52,50 8,50" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'square', name: 'Quadrado', sides: 4, draw: (c) => `<rect x="10" y="10" width="40" height="40" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'pentagon', name: 'Pentágono', sides: 5, draw: (c) => `<polygon points="30,6 54,23 45,51 15,51 6,23" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'hexagon', name: 'Hexágono', sides: 6, draw: (c) => `<polygon points="30,6 52,18 52,42 30,54 8,42 8,18" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'diamond', name: 'Losango', sides: 4, draw: (c) => `<polygon points="30,6 52,30 30,54 8,30" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'star', name: 'Estrela', sides: 10, draw: (c) => `<polygon points="30,6 37,22 54,23 41,35 45,52 30,43 15,52 19,35 6,23 23,22" fill="${c}" stroke="#1E1714" stroke-width="2"/>` },
+      { id: 'oval', name: 'Oval', sides: 0, draw: (c) => `<ellipse cx="30" cy="30" rx="24" ry="16" fill="${c}" stroke="#1E1714" stroke-width="2"/>` }
+    ];
+
+    const COLORS_DB = [
+      { name: 'Bordô', hex: '#8E1D30' },
+      { name: 'Dourado', hex: '#D4A037' },
+      { name: 'Azul', hex: '#2B6CB0' },
+      { name: 'Verde', hex: '#2F855A' },
+      { name: 'Laranja', hex: '#DD6B20' },
+      { name: 'Roxo', hex: '#6B46C1' }
+    ];
+
+    const SHOPPING_THEMES = [
+      { title: 'Supermercado', items: ['Arroz', 'Feijão', 'Azeite', 'Café', 'Macarrão', 'Farinha'], distractors: ['Martelo', 'Chave'] },
+      { title: 'Farmácia', items: ['Algodão', 'Curativo', 'Álcool', 'Vitamina', 'Sabonete', 'Termômetro'], distractors: ['Panela', 'Caderno'] },
+      { title: 'Feira Livre', items: ['Tomate', 'Alface', 'Banana', 'Cenoura', 'Cheiro-verde', 'Limão'], distractors: ['Tesoura', 'Lâmpada'] },
+      { title: 'Café da Manhã', items: ['Pão', 'Manteiga', 'Queijo', 'Leite', 'Mamão', 'Tapioca'], distractors: ['Vassoura', 'Cimento'] },
+      { title: 'Mala de Viagem', items: ['Camisa', 'Escova', 'Sapato', 'Toalha', 'Casaco', 'Óculos'], distractors: ['Geladeira', 'Fogão'] },
+      { title: 'Cozinha', items: ['Colher', 'Prato', 'Panela', 'Peneira', 'Jarra', 'Avental'], distractors: ['Travesseiro', 'Pente'] },
+      { title: 'Jardim', items: ['Regador', 'Vaso', 'Adubo', 'Semente', 'Luva', 'Pá'], distractors: ['Caneta', 'Televisão'] },
+      { title: 'Aniversário', items: ['Bolo', 'Vela', 'Balão', 'Brigadeiro', 'Guaraná', 'Presente'], distractors: ['Enxada', 'Borracha'] },
+      { title: 'Churrasco', items: ['Carne', 'Carvão', 'Farofa', 'Vinagrete', 'Linguiça', 'Sal'], distractors: ['Cobertor', 'Livro'] },
+      { title: 'Praia', items: ['Protetor', 'Chapéu', 'Canga', 'Óculos', 'Água', 'Guarda-sol'], distractors: ['Casaco', 'Botas'] }
+    ];
+
+    const WORD_SEARCH_THEMES = [
+      { title: 'Países da América do Sul', words: ['BRASIL', 'CHILE', 'PERU', 'URUGUAI', 'BOLIVIA', 'PARAGUAI'] },
+      { title: 'Frutas Brasileiras', words: ['MANGA', 'CAJU', 'GOIABA', 'MAMAO', 'UVA', 'BANANA'] },
+      { title: 'Cidades do Brasil', words: ['RECIFE', 'BELEM', 'NATAL', 'MANAUS', 'SANTOS', 'PORTO'] },
+      { title: 'Flores e Plantas', words: ['ROSA', 'LIRIO', 'ORQUIDEA', 'TULIPA', 'CRAVO', 'JASMIM'] },
+      { title: 'Instrumentos Musicais', words: ['VIOLAO', 'PIANO', 'FLAUTA', 'HARPA', 'TAMBOR', 'SANFONA'] },
+      { title: 'Temperos da Cozinha', words: ['ALHO', 'CEBOLA', 'COMINHO', 'OREGANO', 'SALSA', 'COENTRO'] },
+      { title: 'Profissões', words: ['MEDICO', 'PROFESSOR', 'PADEIRO', 'PINTOR', 'COSTURA', 'GARCOM'] },
+      { title: 'Animais', words: ['CAVALO', 'TIGRE', 'GATO', 'BALEIA', 'ARARA', 'COELHO'] },
+      { title: 'Comidas Típicas', words: ['TAPIOCA', 'FEIJOADA', 'CUSCUZ', 'PAMONHA', 'MOQUECA', 'BOLO'] },
+      { title: 'Objetos da Casa', words: ['SOFA', 'MESA', 'CADEIRA', 'ESTANTE', 'QUADRO', 'ESPELHO'] },
+      { title: 'Esportes', words: ['FUTEBOL', 'VOLEI', 'TENIS', 'NATACAO', 'JUDO', 'BOXE'] },
+      { title: 'Cores', words: ['AZUL', 'VERDE', 'AMARELO', 'BRANCO', 'PRETO', 'ROSA'] },
+      { title: 'Sentimentos Bons', words: ['PAZ', 'AMOR', 'ALEGRIA', 'CALMA', 'AFETO', 'GRATIDAO'] },
+      { title: 'Vestuário', words: ['CAMISA', 'CALCA', 'VESTIDO', 'CASACO', 'SAPATO', 'MEIA'] },
+      { title: 'Meios de Transporte', words: ['CARRO', 'TREM', 'BARCO', 'AVIAO', 'ONIBUS', 'MOTO'] }
+    ];
+
+    const PROVERBS = [
+      ['Água mole em pedra dura, tanto bate até que ___', 'fura'],
+      ['Quem canta seus males ___', 'espanta'],
+      ['De grão em grão, a galinha enche o ___', 'papo'],
+      ['Mais vale um pássaro na mão do que dois ___', 'voando'],
+      ['Quem semeia vento colhe ___', 'tempestade'],
+      ['Em boca fechada não entra ___', 'mosca'],
+      ['Santo de casa não faz ___', 'milagre'],
+      ['Devagar se vai ao ___', 'longe'],
+      ['A união faz a ___', 'força'],
+      ['Cada macaco no seu ___', 'galho'],
+      ['Quem não tem cão caça com ___', 'gato'],
+      ['Antes tarde do que ___', 'nunca'],
+      ['Cachorro que late não ___', 'morde'],
+      ['O barato sai ___', 'caro'],
+      ['Deus ajuda quem cedo ___', 'madruga'],
+      ['A pressa é inimiga da ___', 'perfeição'],
+      ['Quem espera sempre ___', 'alcança'],
+      ['Uma andorinha só não faz ___', 'verão'],
+      ['Filho de peixe, peixinho ___', 'é'],
+      ['Em terra de cego quem tem um olho é ___', 'rei'],
+      ['Não deixe para amanhã o que pode fazer ___', 'hoje'],
+      ['Quem tem boca vai a ___', 'Roma'],
+      ['Quando um não quer, dois não ___', 'brigam'],
+      ['Pimenta nos olhos dos outros é ___', 'refresco'],
+      ['Casa de ferreiro, espeto de ___', 'pau'],
+      ['Cavalo dado não se olha os ___', 'dentes'],
+      ['Para bom entendedor, meia palavra ___', 'basta'],
+      ['Águas passadas não movem ___', 'moinhos'],
+      ['A mentira tem perna ___', 'curta'],
+      ['Com o tempo a gente aprende a ___', 'viver'],
+      ['Quem ama o feio, bonito lhe ___', 'parece'],
+      ['O seguro morreu de ___', 'velho'],
+      ['Nem tudo que reluz é ___', 'ouro'],
+      ['Quem ri por último ri ___', 'melhor'],
+      ['Onde há fumaça, há ___', 'fogo'],
+      ['Gato escaldado tem medo de água ___', 'fria'],
+      ['Não há bem que sempre dure nem mal que nunca ___', 'acabe'],
+      ['Quem tudo quer, tudo ___', 'perde'],
+      ['A esperança é a última que ___', 'morre'],
+      ['Gentileza gera ___', 'gentileza'],
+      ['Quem conta um conto aumenta um ___', 'ponto'],
+      ['Vão-se os anéis, ficam os ___', 'dedos'],
+      ['A noite é uma ___', 'criança'],
+      ['Mãos vazias, mente ___', 'ocupada'],
+      ['Saúde é o maior ___', 'tesouro'],
+      ['Quem tem amigo tem um ___', 'tesouro'],
+      ['Saber esperar é uma grande ___', 'virtude'],
+      ['Mais vale prevenir do que ___', 'remediar'],
+      ['Dize-me com quem andas e te direi quem ___', 'és'],
+      ['Sol que nasce cedo dura o dia ___', 'inteiro'],
+      ['Pão com manteiga cai com a manteiga para ___', 'baixo'],
+      ['A vida é feita de pequenas ___', 'alegrias'],
+      ['Sorrir faz bem para o ___', 'coração'],
+      ['Rir é o melhor ___', 'remédio'],
+      ['Um passo de cada vez leva à ___', 'vitória'],
+      ['Cuidar da mente é cuidar da ___', 'vida'],
+      ['Nunca é tarde para aprender algo ___', 'novo'],
+      ['Gratidão transforma o que temos em ___', 'suficiente'],
+      ['A paciência tudo ___', 'alcança'],
+      ['Quem planta amor colhe ___', 'carinho']
+    ];
+
+    const STOP_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'L', 'M', 'P', 'R', 'S'];
+    const STOP_EXAMPLES = {
+      A: 'Abacaxi / Arara / Aracaju / Anel / Ana / Arroz',
+      B: 'Banana / Baleia / Brasília / Bule / Bruno / Bolo',
+      C: 'Caju / Cavalo / Curitiba / Cadeira / Carlos / Café',
+      D: 'Damasco / Dromedário / Diadema / Dado / Daniel / Doce',
+      E: 'Embaúba / Elefante / Espírito Santo / Espelho / Eva / Empada',
+      F: 'Figo / Flamingo / Fortaleza / Faca / Fátima / Feijão',
+      G: 'Goiaba / Gato / Goiânia / Garfo / Gabriel / Geleia',
+      L: 'Laranja / Leão / Londrina / Livro / Luísa / Leite',
+      M: 'Manga / Macaco / Manaus / Mesa / Maria / Milho',
+      P: 'Pera / Pato / Palmas / Prato / Pedro / Pão',
+      R: 'Romã / Raposa / Recife / Relógio / Rosa / Rosquinha',
+      S: 'Seriguela / Sapo / Salvador / Sofá / Sofia / Sopa'
+    };
+
+    const ANAGRAM_SETS = [
+      [['MANGA', 'Fruta doce'], ['CAJU', 'Fruta nordestina'], ['GOIABA', 'Fruta vermelha'], ['UVA', 'Fruta de cacho']],
+      [['BRASIL', 'Nosso país'], ['RECIFE', 'Capital pernambucana'], ['BELEM', 'Capital do Pará'], ['NATAL', 'Capital potiguar']],
+      [['ROSA', 'Flor com espinhos'], ['LIRIO', 'Flor branca'], ['CRAVO', 'Flor aromática'], ['PALMA', 'Folha de planta']],
+      [['VIOLAO', 'Instrumento de cordas'], ['PIANO', 'Instrumento de teclas'], ['FLAUTA', 'Instrumento de sopro'], ['HARPA', 'Instrumento clássico']],
+      [['ARROZ', 'Acompanha o feijão'], ['CAFE', 'Bebida matinal'], ['LEITE', 'Bebida branca'], ['QUEIJO', 'Feito de leite']],
+      [['LIVRO', 'Para ler'], ['CADEIRA', 'Para sentar'], ['JANELA', 'Para ventilar'], ['ESPELHO', 'Para se ver']],
+      [['ALEGRIA', 'Sentimento feliz'], ['CALMA', 'Tranquilidade'], ['AFETO', 'Carinho'], ['PAZ', 'Harmonia']],
+      [['SOL', 'Estrela do dia'], ['LUA', 'Brilha à noite'], ['NUVEM', 'No céu'], ['CHUVA', 'Água do céu']]
+    ];
+
+    const CROSSWORD_BANK = [
+      {
+        title: 'Natureza & Jardim',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'SOL', clue: 'Estrela que ilumina o dia' },
+          { n: 2, d: 'H', r: 3, c: 0, w: 'ROSA', clue: 'Flor perfumada' },
+          { n: 3, d: 'V', r: 0, c: 3, w: 'FLOR', clue: 'Nasce no jardim' },
+          { n: 4, d: 'V', r: 1, c: 1, w: 'SOPA', clue: 'Prato quente' }
+        ]
+      },
+      {
+        title: 'Cozinha Brasileira',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 2, c: 1, w: 'CAFE', clue: 'Bebida da manhã' },
+          { n: 2, d: 'V', r: 0, c: 2, w: 'PAO', clue: 'Acompanha a manteiga' },
+          { n: 3, d: 'H', r: 4, c: 0, w: 'SAL', clue: 'Tempero básico' },
+          { n: 4, d: 'V', r: 2, c: 4, w: 'ERVA', clue: 'Usada em chás' }
+        ]
+      },
+      {
+        title: 'Animais Queridos',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'GATO', clue: 'Felino doméstico' },
+          { n: 2, d: 'V', r: 1, c: 3, w: 'TATU', clue: 'Animal de casca dura' },
+          { n: 3, d: 'H', r: 4, c: 1, w: 'PATO', clue: 'Ave que nada' },
+          { n: 4, d: 'V', r: 0, c: 1, w: 'AGUA', clue: 'Essencial à vida' }
+        ]
+      },
+      {
+        title: 'Lar Acolhedor',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'CASA', clue: 'Nosso lar' },
+          { n: 2, d: 'V', r: 1, c: 3, w: 'SOFA', clue: 'Móvel da sala' },
+          { n: 3, d: 'H', r: 4, c: 2, w: 'MESA', clue: 'Onde fazemos refeições' },
+          { n: 4, d: 'V', r: 1, c: 1, w: 'CAMA', clue: 'Para dormir bem' }
+        ]
+      },
+      {
+        title: 'Cores e Alegria',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 2, c: 1, w: 'AZUL', clue: 'Cor do céu' },
+          { n: 2, d: 'V', r: 0, c: 2, w: 'PAZ', clue: 'Sentimento tranquilo' },
+          { n: 3, d: 'H', r: 4, c: 2, w: 'ROSA', clue: 'Cor delicada' },
+          { n: 4, d: 'V', r: 2, c: 4, w: 'LUA', clue: 'Ilumina a noite' }
+        ]
+      },
+      {
+        title: 'Frutas Gostosas',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'CAJU', clue: 'Fruta com castanha' },
+          { n: 2, d: 'V', r: 1, c: 2, w: 'AMOR', clue: 'Sentimento nobre' },
+          { n: 3, d: 'H', r: 4, c: 1, w: 'PERA', clue: 'Fruta suculenta' },
+          { n: 4, d: 'V', r: 1, c: 4, w: 'UVA', clue: 'Fruta de cacho' }
+        ]
+      },
+      {
+        title: 'Tempo & Natureza',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 2, c: 1, w: 'RIO', clue: 'Curso de água' },
+          { n: 2, d: 'V', r: 0, c: 3, w: 'SOL', clue: 'Fonte de luz' },
+          { n: 3, d: 'H', r: 4, c: 1, w: 'MAR', clue: 'Água salgada' },
+          { n: 4, d: 'V', r: 2, c: 1, w: 'REDE', clue: 'Para descansar' }
+        ]
+      },
+      {
+        title: 'Música & Arte',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'SOM', clue: 'O que ouvimos' },
+          { n: 2, d: 'V', r: 1, c: 2, w: 'ONDA', clue: 'No mar ou rádio' },
+          { n: 3, d: 'H', r: 3, c: 2, w: 'DANCA', clue: 'Arte do movimento' },
+          { n: 4, d: 'V', r: 1, c: 3, w: 'MODA', clue: 'Estilo de vestir' }
+        ]
+      },
+      {
+        title: 'Saúde e Bem-Estar',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 2, c: 0, w: 'VIDA', clue: 'Nosso bem maior' },
+          { n: 2, d: 'V', r: 1, c: 2, w: 'DIA', clue: 'Período claro' },
+          { n: 3, d: 'H', r: 4, c: 2, w: 'AMOR', clue: 'Cuidado e afeto' },
+          { n: 4, d: 'V', r: 2, c: 3, w: 'ALMA', clue: 'Espírito humano' }
+        ]
+      },
+      {
+        title: 'Brasil Querido',
+        size: 7,
+        words: [
+          { n: 1, d: 'H', r: 1, c: 1, w: 'PARA', clue: 'Estado do Norte' },
+          { n: 2, d: 'V', r: 1, c: 2, w: 'ACRE', clue: 'Estado brasileiro' },
+          { n: 3, d: 'H', r: 4, c: 1, w: 'REDE', clue: 'Típica do Nordeste' },
+          { n: 4, d: 'V', r: 1, c: 4, w: 'AR', clue: 'Respiramos ele' }
+        ]
+      }
+    ];
+
+    const INTRUDER_SETS = [
+      { group: 'Frutas', items: ['Banana', 'Maçã', 'Uva', 'Cadeira'], ans: 'Cadeira' },
+      { group: 'Animais', items: ['Gato', 'Cachorro', 'Cavalo', 'Garfo'], ans: 'Garfo' },
+      { group: 'Cores', items: ['Azul', 'Verde', 'Amarelo', 'Sapato'], ans: 'Sapato' },
+      { group: 'Móveis', items: ['Sofá', 'Mesa', 'Armário', 'Limão'], ans: 'Limão' },
+      { group: 'Bebidas', items: ['Água', 'Café', 'Suco', 'Lápis'], ans: 'Lápis' },
+      { group: 'Flores', items: ['Rosa', 'Lírio', 'Margarida', 'Prato'], ans: 'Prato' },
+      { group: 'Transporte', items: ['Ônibus', 'Trem', 'Barco', 'Pão'], ans: 'Pão' },
+      { group: 'Vestuário', items: ['Camisa', 'Casaco', 'Meia', 'Nuvem'], ans: 'Nuvem' }
+    ];
+
+    const ANTONYMS_LIST = [
+      ['Claro', 'Escuro'], ['Grande', 'Pequeno'], ['Alegre', 'Triste'], ['Rápido', 'Devagar'],
+      ['Cheio', 'Vazio'], ['Quente', 'Frio'], ['Perto', 'Longe'], ['Alto', 'Baixo'],
+      ['Fácil', 'Difícil'], ['Novo', 'Velho'], ['Doce', 'Salgado'], ['Calmo', 'Agitado']
+    ];
+
+    const EXECUTIVE_TASKS = [
+      { title: 'Preparar Café Coado', steps: ['Ferver a água', 'Colocar o filtro no coador', 'Adicionar o pó de café', 'Despejar a água quente', 'Servir na xícara'] },
+      { title: 'Regar a Horta', steps: ['Pegar o regador', 'Encher com água limpa', 'Ir até os canteiros', 'Molhar a terra com cuidado', 'Guardar o regador'] },
+      { title: 'Ir à Feira Livre', steps: ['Pegar a sacola', 'Levar o dinheiro/cartão', 'Escolher frutas frescas', 'Pagar ao feirante', 'Voltar para casa'] },
+      { title: 'Organizar os Remédios', steps: ['Separar as receitas', 'Conferir a validade', 'Separar manhã e noite', 'Colocar na caixinha', 'Guardar em local seco'] }
+    ];
+
+    /* =========================================================================
+       4. GERADORES SVG (MANDALAS, CENAS, ÍCONES, RELÓGIOS, LABIRINTOS)
+       ========================================================================= */
+    function generateMandalaSVG(idx) {
+      const petals = [12, 16, 10, 14, 18][idx % 5];
+      let paths = '';
+      const cx = 200, cy = 200;
+
+      for (let r = 35; r <= 175; r += 28) {
+        paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#111" stroke-width="1.4"/>`;
+      }
+      for (let i = 0; i < petals; i++) {
+        const ang = (i * 360) / petals;
+        const rx = 28 + (idx % 3) * 8;
+        paths += `<g transform="rotate(${ang} ${cx} ${cy})">`;
+        paths += `<ellipse cx="${cx}" cy="${cy - 80}" rx="${rx * 0.65}" ry="55" fill="none" stroke="#111" stroke-width="1.3"/>`;
+        paths += `<path d="M ${cx} ${cy - 135} Q ${cx + 22} ${cy - 165} ${cx} ${cy - 188} Q ${cx - 22} ${cy - 165} ${cx} ${cy - 135}" fill="none" stroke="#111" stroke-width="1.3"/>`;
+        paths += `<circle cx="${cx}" cy="${cy - 155}" r="6" fill="none" stroke="#111" stroke-width="1.2"/>`;
+        paths += `</g>`;
+      }
+      return `<svg viewBox="0 0 400 400" width="150mm" height="150mm" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+    }
+
+    function drawMiniItem(type, x, y) {
+      const map = {
+        peixe: `<g transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="16" ry="9" fill="#FF8A4C" stroke="#1E1714" stroke-width="1.2"/><polygon points="14,0 24,-8 24,8" fill="#FF8A4C" stroke="#1E1714" stroke-width="1.2"/><circle cx="-7" cy="-2" r="2" fill="#1E1714"/></g>`,
+        estrela: `<g transform="translate(${x},${y})"><polygon points="0,-13 4,-4 14,-4 6,3 9,13 0,7 -9,13 -6,3 -14,-4 -4,-4" fill="#F6C445" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        estrela_ceu: `<g transform="translate(${x},${y})"><polygon points="0,-10 3,-3 10,-3 4,2 6,10 0,5 -6,10 -4,2 -10,-3 -3,-3" fill="#FFE07D"/></g>`,
+        bolha: `<circle cx="${x}" cy="${y}" r="8" fill="#FFFFFF" fill-opacity="0.7" stroke="#2B6CB0" stroke-width="1.5"/>`,
+        concha: `<g transform="translate(${x},${y})"><path d="M-12,6 Q0,-12 12,6 Z" fill="#F4B6C2" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        flor: `<g transform="translate(${x},${y})"><circle cx="0" cy="-8" r="6" fill="#E05263"/><circle cx="8" cy="0" r="6" fill="#E05263"/><circle cx="0" cy="8" r="6" fill="#E05263"/><circle cx="-8" cy="0" r="6" fill="#E05263"/><circle cx="0" cy="0" r="5" fill="#F6C445"/></g>`,
+        borboleta: `<g transform="translate(${x},${y})"><ellipse cx="-7" cy="-3" rx="7" ry="10" fill="#8A63D2" transform="rotate(-25 -7 -3)"/><ellipse cx="7" cy="-3" rx="7" ry="10" fill="#8A63D2" transform="rotate(25 7 -3)"/><rect x="-2" y="-10" width="4" height="18" rx="2" fill="#1E1714"/></g>`,
+        sol: `<g transform="translate(${x},${y})"><circle cx="0" cy="0" r="11" fill="#F6C445" stroke="#C49735" stroke-width="1.5"/></g>`,
+        nuvem: `<g transform="translate(${x},${y})"><ellipse cx="0" cy="2" rx="18" ry="9" fill="#FFFFFF" stroke="#B0C4DE" stroke-width="1.2"/><circle cx="-6" cy="-4" r="7" fill="#FFFFFF"/><circle cx="5" cy="-5" r="8" fill="#FFFFFF"/></g>`,
+        nuvem_esc: `<g transform="translate(${x},${y})"><ellipse cx="0" cy="2" rx="18" ry="8" fill="#5D7099"/></g>`,
+        maca: `<g transform="translate(${x},${y})"><circle cx="0" cy="2" r="10" fill="#C82829" stroke="#1E1714" stroke-width="1.2"/><line x1="0" y1="-8" x2="2" y2="-13" stroke="#5A3A22" stroke-width="2"/></g>`,
+        laranja: `<g transform="translate(${x},${y})"><circle cx="0" cy="2" r="10" fill="#F28C28" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        banana: `<g transform="translate(${x},${y})"><path d="M-12,4 Q0,-10 12,4 Q0,0 -12,4 Z" fill="#F4D03F" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        cesta: `<g transform="translate(${x},${y})"><rect x="-12" y="-4" width="24" height="12" rx="3" fill="#B6804A" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        casa: `<g transform="translate(${x},${y})"><polygon points="-14,-2 0,-15 14,-2" fill="#8E1D30" stroke="#1E1714" stroke-width="1.2"/><rect x="-10" y="-2" width="20" height="14" fill="#FCF9F2" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        arvore: `<g transform="translate(${x},${y})"><rect x="-3" y="2" width="6" height="12" fill="#6E4728"/><circle cx="0" cy="-6" r="12" fill="#2E7D32" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        lua: `<g transform="translate(${x},${y})"><path d="M5,-12 A12,12 0 1,0 5,12 A9,9 0 1,1 5,-12 Z" fill="#FFE07D"/></g>`,
+        balao: `<g transform="translate(${x},${y})"><ellipse cx="0" cy="-4" rx="9" ry="12" fill="#E05263" stroke="#1E1714" stroke-width="1.2"/><line x1="0" y1="8" x2="0" y2="18" stroke="#FFF" stroke-width="1.2"/></g>`,
+        barco: `<g transform="translate(${x},${y})"><polygon points="-16,2 16,2 11,10 -11,10" fill="#8E4B20" stroke="#1E1714" stroke-width="1.2"/><polygon points="0,-14 0,1 12,1" fill="#FFFFFF" stroke="#1E1714" stroke-width="1.2"/></g>`,
+        quadro: `<rect x="${x-10}" y="${y-10}" width="20" height="16" fill="#E2C275" stroke="#6E1423" stroke-width="2"/>`,
+        xicara: `<g transform="translate(${x},${y})"><rect x="-8" y="-4" width="14" height="12" rx="2" fill="#FCF9F2" stroke="#6E1423" stroke-width="1.5"/><path d="M6,-2 Q12,2 6,6" fill="none" stroke="#6E1423" stroke-width="1.5"/></g>`,
+        livro: `<rect x="${x-9}" y="${y-11}" width="18" height="22" rx="2" fill="#6E1423" stroke="#E2C275" stroke-width="1.5"/>`,
+        pao: `<ellipse cx="${x}" cy="${y}" rx="12" ry="7" fill="#D49A52" stroke="#1E1714" stroke-width="1.2"/>`,
+        cenoura: `<g transform="translate(${x},${y})"><polygon points="-5,-6 5,-6 0,12" fill="#ED7D31" stroke="#1E1714" stroke-width="1.2"/><line x1="0" y1="-6" x2="0" y2="-12" stroke="#2E7D32" stroke-width="2"/></g>`
+      };
+      return map[type] || '';
+    }
+
+    function drawClockSVG(h, m, showHands = true) {
+      let ticks = '';
+      for (let i = 1; i <= 12; i++) {
+        const ang = (i * 30 - 90) * Math.PI / 180;
+        const tx = 50 + 34 * Math.cos(ang);
+        const ty = 50 + 34 * Math.sin(ang) + 3.5;
+        ticks += `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="10" font-weight="700" fill="#1E1714">${i}</text>`;
+      }
+      let hands = '';
+      if (showHands) {
+        const mAng = (m * 6 - 90) * Math.PI / 180;
+        const hAng = (((h % 12) + m / 60) * 30 - 90) * Math.PI / 180;
+        hands = `
+          <line x1="50" y1="50" x2="${50 + 21 * Math.cos(hAng)}" y2="${50 + 21 * Math.sin(hAng)}" stroke="#6E1423" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="50" y1="50" x2="${50 + 30 * Math.cos(mAng)}" y2="${50 + 30 * Math.sin(mAng)}" stroke="#1E1714" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+      }
+      return `<svg viewBox="0 0 100 100" width="38mm" height="38mm">
+        <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#6E1423" stroke-width="3"/>
+        <circle cx="50" cy="50" r="41" fill="none" stroke="#C49735" stroke-width="1"/>
+        ${ticks}${hands}
+        <circle cx="50" cy="50" r="3" fill="#C49735"/>
+      </svg>`;
+    }
+
+    function drawOddIcon(kind, isDiff) {
+      const c = isDiff ? '#C49735' : '#6E1423';
+      const door = isDiff ? '#2E7D32' : '#E2C275';
+      const map = [
+        `<polygon points="10,45 50,15 90,45" fill="${c}"/><rect x="20" y="45" width="60" height="40" fill="#F5EEE1" stroke="#1E1714" stroke-width="3"/><rect x="42" y="60" width="16" height="25" fill="${door}"/>`,
+        `<circle cx="50" cy="50" r="32" fill="#F5EEE1" stroke="${c}" stroke-width="4"/><line x1="50" y1="50" x2="50" y2="${isDiff ? 72 : 28}" stroke="#1E1714" stroke-width="4"/>`,
+        `<rect x="25" y="35" width="42" height="40" rx="6" fill="${c}"/><path d="M67,42 Q85,52 67,66" fill="none" stroke="${c}" stroke-width="5"/>${isDiff ? '<circle cx="46" cy="55" r="7" fill="#FFF"/>' : ''}`,
+        `<circle cx="50" cy="25" r="14" fill="${c}"/><circle cx="75" cy="50" r="14" fill="${c}"/><circle cx="50" cy="75" r="14" fill="${c}"/><circle cx="25" cy="50" r="14" fill="${c}"/><circle cx="50" cy="50" r="13" fill="${isDiff ? '#1E1714' : '#E2C275'}"/>`,
+        `<polygon points="15,65 85,65 70,85 30,85" fill="${c}"/><polygon points="50,18 50,62 ${isDiff ? 22 : 78},62" fill="#E2C275" stroke="#1E1714" stroke-width="2"/>`,
+        `<rect x="43" y="55" width="14" height="30" fill="#6E4728"/><circle cx="50" cy="36" r="${isDiff ? 18 : 26}" fill="${isDiff ? '#DD6B20' : '#2E7D32'}"/>`,
+        `<path d="M18,52 A32,32 0 0,1 82,52 Z" fill="${c}"/><line x1="50" y1="52" x2="50" y2="82" stroke="#1E1714" stroke-width="4"/>${isDiff ? '<circle cx="50" cy="35" r="7" fill="#FFF"/>' : ''}`,
+        `<polygon points="50,10 61,38 90,38 66,56 75,85 50,67 25,85 34,56 10,38 39,38" fill="${c}"/>`
+      ];
+      return `<svg viewBox="0 0 100 100" width="24mm" height="24mm">${map[kind % map.length]}</svg>`;
+    }
+
+    /* =========================================================================
+       5. ALGORITMOS (WORD SEARCH, SUDOKU, MAZE)
+       ========================================================================= */
+    function generateWordSearch(rng, words, size = 10) {
+      const grid = Array.from({ length: size }, () => Array(size).fill(''));
+      const placements = [];
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+      for (const word of words) {
+        const clean = word.toUpperCase().replace(/[^A-Z]/g, '');
+        if (clean.length > size) continue;
+        let placed = false;
+        for (let attempt = 0; attempt < 80 && !placed; attempt++) {
+          const dir = rng() > 0.5 ? 'H' : 'V';
+          const r = dir === 'H' ? randInt(rng, 0, size - 1) : randInt(rng, 0, size - clean.length);
+          const c = dir === 'H' ? randInt(rng, 0, size - clean.length) : randInt(rng, 0, size - 1);
+          let ok = true;
+          for (let i = 0; i < clean.length; i++) {
+            const rr = dir === 'H' ? r : r + i;
+            const cc = dir === 'H' ? c + i : c;
+            if (grid[rr][cc] !== '' && grid[rr][cc] !== clean[i]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let i = 0; i < clean.length; i++) {
+              const rr = dir === 'H' ? r : r + i;
+              const cc = dir === 'H' ? c + i : c;
+              grid[rr][cc] = clean[i];
+            }
+            placements.push({ w: clean, r, c, dir, len: clean.length });
+            placed = true;
+          }
+        }
+      }
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === '') grid[r][c] = alphabet[randInt(rng, 0, alphabet.length - 1)];
+        }
+      }
+      return { grid, placements, size };
+    }
+
+    function generateSudoku(rng, size, clues) {
+      let base;
+      if (size === 4) {
+        base = [
+          [1, 2, 3, 4], [3, 4, 1, 2],
+          [2, 1, 4, 3], [4, 3, 2, 1]
+        ];
+      } else if (size === 6) {
+        base = [
+          [1, 2, 3, 4, 5, 6], [4, 5, 6, 1, 2, 3],
+          [2, 3, 1, 5, 6, 4], [5, 6, 4, 2, 3, 1],
+          [3, 1, 2, 6, 4, 5], [6, 4, 5, 3, 1, 2]
+        ];
+      } else {
+        base = [
+          [1, 2, 3, 4, 5, 6, 7, 8, 9], [4, 5, 6, 7, 8, 9, 1, 2, 3], [7, 8, 9, 1, 2, 3, 4, 5, 6],
+          [2, 3, 4, 5, 6, 7, 8, 9, 1], [5, 6, 7, 8, 9, 1, 2, 3, 4], [8, 9, 1, 2, 3, 4, 5, 6, 7],
+          [3, 4, 5, 6, 7, 8, 9, 1, 2], [6, 7, 8, 9, 1, 2, 3, 4, 5], [9, 1, 2, 3, 4, 5, 6, 7, 8]
+        ];
+      }
+      const digitMap = shuffle(rng, Array.from({ length: size }, (_, i) => i + 1));
+      const sol = base.map(row => row.map(v => digitMap[v - 1]));
+      const puzzle = sol.map(row => row.slice());
+      const total = size * size;
+      const positions = shuffle(rng, Array.from({ length: total }, (_, i) => i));
+      const toRemove = total - clues;
+      for (let i = 0; i < toRemove; i++) {
+        const p = positions[i];
+        puzzle[Math.floor(p / size)][p % size] = 0;
+      }
+      return { puzzle, sol, size };
+    }
+
+    function renderSudokuHTML(grid, size, cellMm, isAnswer = false) {
+      const boxR = size === 4 ? 2 : size === 6 ? 2 : 3;
+      const boxC = size === 4 ? 2 : 3;
+      const fontSize = size === 9 ? (isAnswer ? '6pt' : '11pt') : size === 6 ? (isAnswer ? '6.5pt' : '14pt') : (isAnswer ? '7pt' : '18pt');
+      let cells = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const val = grid[r][c];
+          const bTop = r % boxR === 0 ? 'border-top:2px solid var(--primary);' : '';
+          const bLeft = c % boxC === 0 ? 'border-left:2px solid var(--primary);' : '';
+          cells += `<div class="sudoku-cell ${val ? 'given' : ''}" style="font-size:${fontSize}; ${bTop} ${bLeft}">${val || ''}</div>`;
+        }
+      }
+      return `<div class="sudoku-grid" style="grid-template-columns:repeat(${size}, ${cellMm}mm); width:${size * cellMm}mm;">${cells}</div>`;
+    }
+
+    function generateMaze(rng, size) {
+      const cells = Array.from({ length: size }, () =>
+        Array.from({ length: size }, () => ({ v: false, top: true, right: true, bottom: true, left: true }))
+      );
+      const stack = [[0, 0]];
+      cells[0][0].v = true;
+      const dirs = [
+        [-1, 0, 'top', 'bottom'],
+        [0, 1, 'right', 'left'],
+        [1, 0, 'bottom', 'top'],
+        [0, -1, 'left', 'right']
+      ];
+      while (stack.length) {
+        const [r, c] = stack[stack.length - 1];
+        const neighbors = dirs
+          .map(([dr, dc, w1, w2]) => [r + dr, c + dc, w1, w2])
+          .filter(([nr, nc]) => nr >= 0 && nr < size && nc >= 0 && nc < size && !cells[nr][nc].v);
+        if (neighbors.length) {
+          const [nr, nc, w1, w2] = pick(rng, neighbors);
+          cells[r][c][w1] = false;
+          cells[nr][nc][w2] = false;
+          cells[nr][nc].v = true;
+          stack.push([nr, nc]);
+        } else {
+          stack.pop();
+        }
+      }
+      // BFS for solution path
+      const q = [[[0, 0]]];
+      const vis = new Set(['0,0']);
+      let path = [];
+      while (q.length) {
+        const cur = q.shift();
+        const [r, c] = cur[cur.length - 1];
+        if (r === size - 1 && c === size - 1) { path = cur; break; }
+        for (const [dr, dc, w] of dirs) {
+          if (!cells[r][c][w]) {
+            const nr = r + dr, nc = c + dc;
+            const k = `${nr},${nc}`;
+            if (!vis.has(k)) {
+              vis.add(k);
+              q.push([...cur, [nr, nc]]);
+            }
+          }
+        }
+      }
+      return { cells, size, path };
+    }
+
+    function renderMazeSVG(maze, pxSize, showSolution = false) {
+      const s = pxSize / maze.size;
+      let lines = '';
+      for (let r = 0; r < maze.size; r++) {
+        for (let c = 0; c < maze.size; c++) {
+          const cell = maze.cells[r][c];
+          const x = c * s, y = r * s;
+          if (cell.top && !(r === 0 && c === 0)) lines += `<line x1="${x}" y1="${y}" x2="${x + s}" y2="${y}" stroke="#1E1714" stroke-width="2.4"/>`;
+          if (cell.right) lines += `<line x1="${x + s}" y1="${y}" x2="${x + s}" y2="${y + s}" stroke="#1E1714" stroke-width="2.4"/>`;
+          if (cell.bottom && !(r === maze.size - 1 && c === maze.size - 1)) lines += `<line x1="${x}" y1="${y + s}" x2="${x + s}" y2="${y + s}" stroke="#1E1714" stroke-width="2.4"/>`;
+          if (cell.left) lines += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + s}" stroke="#1E1714" stroke-width="2.4"/>`;
+        }
+      }
+      let solPath = '';
+      if (showSolution && maze.path.length) {
+        const pts = maze.path.map(([r, c]) => `${c * s + s / 2},${r * s + s / 2}`).join(' ');
+        solPath = `<polyline points="${pts}" fill="none" stroke="#8E1D30" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      return `<svg viewBox="-2 -2 ${pxSize + 4} ${pxSize + 4}" width="100%" style="max-width:${pxSize}px; height:auto;">
+        <rect x="0" y="0" width="${pxSize}" height="${pxSize}" fill="#FFFFFF"/>
+        ${solPath}${lines}
+      </svg>`;
+    }
+
+    const DOT_SHAPES = [
+      { name: 'Casa', pts: [[50, 12], [85, 42], [75, 42], [75, 86], [25, 86], [25, 42], [15, 42]] },
+      { name: 'Estrela', pts: [[50, 8], [62, 36], [92, 38], [68, 58], [76, 88], [50, 70], [24, 88], [32, 58], [8, 38], [38, 36]] },
+      { name: 'Barquinho', pts: [[50, 15], [50, 62], [86, 62], [74, 84], [26, 84], [14, 62], [50, 62], [78, 54]] },
+      { name: 'Coração', pts: [[50, 28], [68, 12], [88, 28], [84, 52], [50, 86], [16, 52], [12, 28], [32, 12]] },
+      { name: 'Pipa', pts: [[50, 10], [82, 42], [50, 78], [18, 42], [50, 10], [50, 92]] },
+      { name: 'Diamante', pts: [[50, 10], [85, 42], [50, 90], [15, 42]] }
+    ];
+
+    /* =========================================================================
+       6. CONSTRUTOR DE PÁGINAS A4
+       ========================================================================= */
+    function makeA4Page(sectionId, headerLeft, headerRight, bodyHTML, extraClass = '') {
+      const page = el('section', {
+        class: `a4-page ${extraClass}`,
+        'data-section': sectionId
+      });
+      if (extraClass.includes('cover-page')) {
+        page.innerHTML = bodyHTML;
+        return page;
+      }
+      page.innerHTML = `
+        <div class="page-header">
+          <span>${headerLeft}</span>
+          <span class="mod-pill">${headerRight}</span>
+        </div>
+        <div class="page-body">${bodyHTML}</div>
+        <div class="page-footer">
+          <span class="brand-foot">${state.brand}</span>
+          <span>Data: ____ / ____ / ______</span>
+          <span class="page-num">Pág. —</span>
+        </div>
+      `;
+      return page;
+    }
+
+    function buildWorkbook() {
+      const container = document.getElementById('pagesContainer');
+      container.innerHTML = '';
+      state.answers = [];
+      const rng = createPRNG(state.seed);
+      const addAns = (num, module, short, html = null) => {
+        state.answers.push({ num, module, short, html });
+      };
+
+      /* ---- 1. CAPA EDITORIAL ---- */
+      const coverHTML = `
+        <div class="cover-frame">
+          <div class="cover-ribbon-top">ENVELHECIMENTO SAUDÁVEL • EDIÇÃO ESPECIAL</div>
+          <div>
+            <h1 class="cover-title">${state.title.replace(' 60+', '').toUpperCase()}</h1>
+            <div style="margin-top:5mm;">
+              <div class="cover-badge-60">
+                <span class="big">60+</span>
+                <span class="small">IDOSO</span>
+              </div>
+            </div>
+          </div>
+          <svg viewBox="0 0 260 120" width="90mm" height="42mm">
+            <circle cx="130" cy="60" r="52" fill="#FBF4E4" stroke="#C49735" stroke-width="2.5"/>
+            <path d="M90,72 Q110,48 130,68 Q150,48 170,72 L170,88 Q150,70 130,88 Q110,70 90,88 Z" fill="#6E1423"/>
+            <circle cx="130" cy="40" r="14" fill="#C49735"/>
+            <path d="M123,40 L128,45 L138,34" fill="none" stroke="#FCF9F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M76,34 L82,34 M79,31 L79,37" stroke="#C49735" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M180,34 L186,34 M183,31 L183,37" stroke="#C49735" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="cover-seal-250">+250 ATIVIDADES</div>
+          <div style="font-size:12pt; color:var(--text-muted); font-weight:700;">${state.subtitle}</div>
+          <div class="cover-modules-list">
+            <div>🧠 Memória e Percepção</div>
+            <div>🎯 Atenção e Concentração</div>
+            <div>💬 Linguagem e Cultura</div>
+            <div>➕ Raciocínio e Cálculo</div>
+            <div style="grid-column:span 2; text-align:center;">✍️ Coordenação Motora & Funções Executivas</div>
+          </div>
+          <div class="cover-bottom-bar">LETRAS GRANDES • ALTO CONTRASTE • COM GABARITO COMPLETO</div>
+        </div>
+      `;
+      container.appendChild(makeA4Page('intro', '', '', coverHTML, 'cover-page'));
+
+      /* ---- 2. IDENTIFICAÇÃO & GUIA ---- */
+      container.appendChild(makeA4Page('intro', 'Apresentação', 'Guia de Uso', `
+        <div class="id-box" style="margin-top:4mm;">
+          <h2 class="font-serif" style="color:var(--primary); font-size:20pt; margin-bottom:2mm;">Este Caderno Pertence a</h2>
+          <div class="id-field">Nome: <span class="line"></span></div>
+          <div class="id-field">Telefone: <span class="line"></span></div>
+          <div class="id-field">Data de Início: <span class="line"></span></div>
+          <div class="id-field">Contato de Emergência: <span class="line"></span></div>
+        </div>
+        <div class="id-box" style="background:var(--gold-soft); border-color:var(--gold); gap:4mm;">
+          <h2 class="font-serif" style="color:var(--primary); font-size:19pt;">Guia Rápido para Filhos e Cuidadores</h2>
+          <p style="font-size:12.5pt; line-height:1.5;">Estimular o cérebro diariamente fortalece a autoestima, a autonomia e o prazer de aprender. Cinco passos simples tornam a experiência ainda melhor:</p>
+          <ul style="font-size:12.5pt; line-height:1.7; padding-left:6mm;">
+            <li><strong>15 a 20 minutos por dia:</strong> Prefira sessões curtas e frequentes em vez de longas maratonas.</li>
+            <li><strong>Boa iluminação e conforto:</strong> Escolha um local silencioso, com cadeira firme e lápis macio.</li>
+            <li><strong>Reforço positivo sempre:</strong> Valorize o esforço e celebre cada acerto, sem pressa ou cobranças.</li>
+            <li><strong>Pausas terapêuticas:</strong> Use as mandalas de abertura dos módulos para relaxar entre os blocos.</li>
+            <li><strong>Hidratação:</strong> Tenha sempre um copo de água por perto durante as atividades.</li>
+          </ul>
+        </div>
+      `));
+
+      /* ---- 3. SOBRE MIM ---- */
+      container.appendChild(makeA4Page('intro', 'Memória Afetiva', 'Sobre Mim', `
+        <div class="id-box" style="flex:1; justify-content:space-between;">
+          <div>
+            <h2 class="font-serif" style="color:var(--primary); font-size:22pt;">Um Pouco Sobre Mim</h2>
+            <p style="font-size:12pt; color:var(--text-muted); margin-top:1mm;">Registrar histórias queridas é um excelente exercício de memória afetiva!</p>
+          </div>
+          <div class="id-field">Minha cidade natal: <span class="line"></span></div>
+          <div class="id-field">Minha comida preferida: <span class="line"></span></div>
+          <div class="id-field">Uma música que eu amo: <span class="line"></span></div>
+          <div class="id-field">Meu maior orgulho: <span class="line"></span></div>
+          <div>
+            <div style="font-size:13pt; font-weight:700; color:var(--primary); margin-bottom:2mm;">Uma lembrança muito feliz da minha vida:</div>
+            <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+          </div>
+          <div>
+            <div style="font-size:13pt; font-weight:700; color:var(--primary); margin-bottom:2mm;">Pessoas queridas que alegram meus dias:</div>
+            <div class="write-line"></div><div class="write-line"></div>
+          </div>
+        </div>
+      `));
+
+      /* ---- 4. SUMÁRIO VISUAL DINÂMICO ---- */
+      const tocPage = makeA4Page('intro', 'Organização do Caderno', 'Sumário Visual', `
+        <h2 class="font-serif" style="color:var(--primary); font-size:22pt;">Sumário & Controle de Progresso</h2>
+        <p style="font-size:12pt; color:var(--text-muted);">Marque um ✓ em cada quadradinho conforme concluir os blocos de 10 atividades.</p>
+        <table class="toc-table">
+          <thead>
+            <tr><th>Módulo</th><th>Atividades</th><th>Página</th><th>Progresso (×10)</th></tr>
+          </thead>
+          <tbody id="tocBody">
+            ${MODULE_META.map(m => `
+              <tr>
+                <td><strong>${m.roman}</strong><br/><span style="font-size:10pt; color:var(--text-muted);">${m.title}</span></td>
+                <td>${m.range}</td>
+                <td id="toc-pg-${m.id}" style="font-weight:700; color:var(--primary);">—</td>
+                <td style="font-size:14pt; letter-spacing:2px;">☐ ☐ ☐ ☐ ☐</td>
+              </tr>
+            `).join('')}
+            <tr>
+              <td><strong>Gabarito Completo</strong><br/><span style="font-size:10pt; color:var(--text-muted);">Respostas e soluções visuais</span></td>
+              <td>#001 a #250</td>
+              <td id="toc-pg-answers" style="font-weight:700; color:var(--primary);">—</td>
+              <td>Consulte ao final</td>
+            </tr>
+          </tbody>
+        </table>
+      `);
+      container.appendChild(tocPage);
+
+      /* =========================================================================
+         MÓDULO I — MEMÓRIA E PERCEPÇÃO VISUAL (#001–#050)
+         ========================================================================= */
+      const addModuleOpening = (modIdx) => {
+        const m = MODULE_META[modIdx];
+        if (state.includeMandalas) {
+          container.appendChild(makeA4Page(m.id, 'Pausa Terapêutica', 'Mandala para Colorir', `
+            <div class="mandala-wrap">
+              <div style="text-align:center;">
+                <h2 class="font-serif" style="color:var(--primary); font-size:18pt;">Mandala de Relaxamento — ${m.roman}</h2>
+                <p style="font-size:11.5pt; color:var(--text-muted);">Pinte livremente com lápis de cor para relaxar a mente antes de começar o módulo.</p>
+              </div>
+              ${generateMandalaSVG(modIdx)}
+            </div>
+          `, 'mandala-page'));
+        }
+        container.appendChild(makeA4Page(m.id, m.roman, m.range, `
+          <div class="module-divider">
+            <div class="roman">${m.roman}</div>
+            <h2>${m.title}</h2>
+            <div class="range-badge">Atividades ${m.range}</div>
+            <p class="mod-desc">${m.desc}</p>
+            <div class="mod-bullets">${m.bullets.join('<br/>')}</div>
+          </div>
+        `, `mod-start-${m.id}`));
+      };
+
+      addModuleOpening(0);
+
+      // #001–#010 Cenas Ilustradas + Perguntas de Memória
+      for (let i = 0; i < 10; i++) {
+        const num = i + 1;
+        const theme = SCENE_THEMES[i];
+        const counts = {};
+        let svgItems = '';
+        theme.items.forEach(item => {
+          const cnt = randInt(rng, 2, 5);
+          counts[item] = cnt;
+          for (let k = 0; k < cnt; k++) {
+            svgItems += drawMiniItem(item, randInt(rng, 35, 365), randInt(rng, 30, 145));
+          }
+        });
+        const sceneSVG = `<svg viewBox="0 0 400 180" width="100%" style="display:block;">
+          <rect x="0" y="0" width="400" height="145" fill="${theme.bg}"/>
+          <rect x="0" y="145" width="400" height="35" fill="${theme.ground}"/>
+          ${svgItems}
+        </svg>`;
+        const ansSummary = theme.items.map(it => `${ITEM_LABELS[it]}: ${counts[it]}`).join(' • ');
+        const qHTML = theme.items.map(it => {
+          const c = counts[it];
+          const opts = shuffle(rng, [c, Math.max(1, c - 1), c + 1, c + 2]);
+          return `<div class="q-item"><strong>Quantos(as) ${ITEM_LABELS[it]} aparecem na cena?</strong>
+            <div class="opts">${opts.map((o, idx) => `<span>${['A', 'B', 'C', 'D'][idx]}) ${o}</span>`).join('')}</div></div>`;
+        }).join('');
+        addAns(num, 1, ansSummary);
+
+        container.appendChild(makeA4Page('mod1', 'Módulo I • Memória Visual', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head">
+              <span class="act-num">#${pad3(num)}</span>
+              <span class="act-title">Cena de Memória: ${theme.name}</span>
+            </div>
+            <p class="act-inst"><strong>Observe a cena com atenção por 1 minuto.</strong> Depois, cubra a imagem com um papel e responda às perguntas abaixo sem olhar:</p>
+            <div class="scene-box">${sceneSVG}</div>
+            <div class="question-list" style="margin-top:2mm;">${qHTML}</div>
+          </div>
+        `));
+      }
+
+      // #011–#020 Formas e Cores (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 11 + i + j;
+          const chosen = shuffle(rng, SHAPES_DB).slice(0, 6);
+          const colored = chosen.map(sh => ({ ...sh, color: pick(rng, COLORS_DB) }));
+          const target = pick(rng, colored);
+          addAns(num, 1, `${target.name} = ${target.color.name} (${target.sides} lados)`);
+          const shapesHTML = colored.map((sh, idx) => `
+            <div style="text-align:center; background:var(--surface); padding:2mm; border-radius:2mm; border:1px solid var(--border-soft);">
+              <svg viewBox="0 0 60 60" width="18mm" height="18mm">${sh.draw(sh.color.hex)}</svg>
+              <div style="font-size:9.5pt; font-weight:700;">${idx + 1}. ${sh.name}</div>
+            </div>
+          `).join('');
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Formas e Cores</span></div>
+              <p class="act-inst">Observe as 6 figuras abaixo e responda às perguntas de percepção:</p>
+              <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:2mm;">${shapesHTML}</div>
+              <div class="q-item">1) Qual é a cor da figura <strong>${target.name}</strong>? <span style="display:inline-block; width:35mm; border-bottom:1.5px solid #333;"></span></div>
+              <div class="q-item">2) Quantos lados tem o(a) <strong>${target.name}</strong>? <span style="display:inline-block; width:25mm; border-bottom:1.5px solid #333;"></span></div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod1', 'Módulo I • Percepção Visual', `#${pad3(11 + i)}–#${pad3(12 + i)}`, body));
+      }
+
+      // #021–#030 Listas de Compras (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 21 + i + j;
+          const th = SHOPPING_THEMES[i + j];
+          const mixed = shuffle(rng, [...th.items, ...th.distractors]);
+          addAns(num, 1, `Não pertencem: ${th.distractors.join(', ')}`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Lista de Compras: ${th.title}</span></div>
+              <p class="act-inst">Leia a lista abaixo e <strong>risque os 2 itens intrusos</strong> que NÃO pertencem ao tema <strong>${th.title}</strong>:</p>
+              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm;">
+                ${mixed.map(it => `<div style="border:1.5px solid var(--gold-light); background:var(--surface); padding:3mm 2mm; text-align:center; font-weight:700; font-size:12pt; border-radius:2mm;">${it}</div>`).join('')}
+              </div>
+              <div style="font-size:11.5pt; color:var(--text-muted); margin-top:2mm;">Escreva de memória 3 itens que pertencem à lista:</div>
+              <div class="write-line"></div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod1', 'Módulo I • Memória Cotidiana', `#${pad3(21 + i)}–#${pad3(22 + i)}`, body));
+      }
+
+      // #031–#040 Associação de Pares e Sombras (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 31 + i + j;
+          const left = shuffle(rng, SHAPES_DB).slice(0, 4);
+          const right = shuffle(rng, left.map((s, idx) => ({ ...s, origIdx: idx })));
+          const ansText = left.map((s, idx) => `${idx + 1}→${String.fromCharCode(65 + right.findIndex(r => r.id === s.id))}`).join(', ');
+          addAns(num, 1, `Pares: ${ansText}`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Associação de Sombras</span></div>
+              <p class="act-inst">Ligue cada sombra preta da coluna esquerda à sua figura colorida correspondente na direita:</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8mm; align-items:center; justify-items:center;">
+                <div style="display:flex; flex-direction:column; gap:2mm;">
+                  ${left.map((s, idx) => `<div style="display:flex; align-items:center; gap:3mm;"><strong>${idx + 1}.</strong><svg viewBox="0 0 60 60" width="15mm" height="15mm">${s.draw('#111111')}</svg></div>`).join('')}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:2mm;">
+                  ${right.map((s, idx) => `<div style="display:flex; align-items:center; gap:3mm;"><svg viewBox="0 0 60 60" width="15mm" height="15mm">${s.draw('#C49735')}</svg><strong>${String.fromCharCode(65 + idx)}</strong></div>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod1', 'Módulo I • Associação Visual', `#${pad3(31 + i)}–#${pad3(32 + i)}`, body));
+      }
+
+      // #041–#050 Códigos Símbolo-Número (2 por página)
+      const SYMS = ['★', '♥', '◆', '▲', '●', '♣'];
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 41 + i + j;
+          const legend = shuffle(rng, SYMS);
+          const seq = Array.from({ length: 10 }, () => randInt(rng, 0, 5));
+          addAns(num, 1, seq.map(idx => idx + 1).join(' - '));
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Código Símbolo-Número</span></div>
+              <p class="act-inst">Consulte a legenda e preencha o número correspondente abaixo de cada símbolo:</p>
+              <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:2mm; background:var(--gold-soft); padding:2.5mm; border-radius:2mm; border:1.5px solid var(--gold);">
+                ${legend.map((sym, idx) => `<div style="text-align:center; font-size:15pt; font-weight:700; color:var(--primary);">${sym}<br/><span style="color:#1E1714;">= ${idx + 1}</span></div>`).join('')}
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; margin-top:2mm;">
+                ${seq.map(idx => `<div style="border:1.5px solid var(--border-soft); border-radius:2mm; text-align:center; padding:2mm; font-size:17pt;">${legend[idx]}<div style="border-top:1px dashed #aaa; margin-top:2mm; height:9mm;"></div></div>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod1', 'Módulo I • Decodificação', `#${pad3(41 + i)}–#${pad3(42 + i)}`, body));
+      }
+
+      /* =========================================================================
+         MÓDULO II — ATENÇÃO E CONCENTRAÇÃO (#051–#100)
+         ========================================================================= */
+      addModuleOpening(1);
+
+      // #051–#065 Encontre a Figura Diferente (1 por página grande)
+      for (let i = 0; i < 15; i++) {
+        const num = 51 + i;
+        const diffPos = randInt(rng, 0, 11);
+        const r = Math.floor(diffPos / 4) + 1;
+        const c = (diffPos % 4) + 1;
+        addAns(num, 2, `Linha ${r}, Coluna ${c}`);
+        let gridHTML = '';
+        for (let k = 0; k < 12; k++) {
+          gridHTML += `<div class="odd-cell">${drawOddIcon(i, k === diffPos)}</div>`;
+        }
+        container.appendChild(makeA4Page('mod2', 'Módulo II • Atenção Visual', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Encontre a Figura Diferente</span></div>
+            <p class="act-inst">Observe atentamente as 12 ilustrações abaixo. <strong>Apenas uma</strong> possui um detalhe diferente. Circule-a!</p>
+            <div class="odd-grid" style="margin-top:4mm;">${gridHTML}</div>
+          </div>
+        `));
+      }
+
+      // #066–#080 Caça-Palavras Temáticos Grandes (1 por página)
+      for (let i = 0; i < 15; i++) {
+        const num = 66 + i;
+        const theme = WORD_SEARCH_THEMES[i];
+        const ws = generateWordSearch(rng, theme.words, 10);
+        const solSet = new Set();
+        ws.placements.forEach(p => {
+          for (let k = 0; k < p.len; k++) {
+            const rr = p.dir === 'H' ? p.r : p.r + k;
+            const cc = p.dir === 'H' ? p.c + k : p.c;
+            solSet.add(`${rr},${cc}`);
+          }
+        });
+        let miniCells = '';
+        for (let r = 0; r < ws.size; r++) {
+          for (let c = 0; c < ws.size; c++) {
+            const hi = solSet.has(`${r},${c}`);
+            miniCells += `<div style="display:flex;align-items:center;justify-content:center;font-size:5.5pt;font-weight:700;border:0.3px solid #ddd;background:${hi ? '#E2C275' : '#fff'};color:${hi ? '#6E1423' : '#888'};">${ws.grid[r][c]}</div>`;
+          }
+        }
+        addAns(num, 2, theme.words.join(', '), `<div style="display:grid;grid-template-columns:repeat(10,3.2mm);width:32mm;border:1px solid #6E1423;margin-top:1mm;">${miniCells}</div>`);
+
+        const cellsHTML = ws.grid.flat().map(ch => `<div class="ws-cell">${ch}</div>`).join('');
+        container.appendChild(makeA4Page('mod2', 'Módulo II • Caça-Palavras', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Caça-Palavras: ${theme.title}</span></div>
+            <p class="act-inst">Encontre as palavras abaixo na grade (somente na horizontal → ou vertical ↓):</p>
+            <div class="ws-layout" style="margin-top:3mm;">
+              <div class="ws-grid" style="grid-template-columns:repeat(10,1fr);">${cellsHTML}</div>
+              <div class="ws-words">
+                <div style="font-size:10pt; font-weight:700; color:var(--primary); text-transform:uppercase;">Palavras:</div>
+                ${theme.words.map(w => `<div class="ws-word-chip">${w}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `));
+      }
+
+      // #081–#090 Relógios Analógicos (1 por página, 4 relógios)
+      for (let i = 0; i < 10; i++) {
+        const num = 81 + i;
+        const clocks = [];
+        const ansList = [];
+        for (let k = 0; k < 4; k++) {
+          const h = randInt(rng, 1, 12);
+          const m = pick(rng, [0, 15, 30, 45]);
+          const drawMode = k >= 2;
+          const timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+          ansList.push(`Rel. ${k + 1}: ${timeStr}`);
+          clocks.push(`<div class="clock-card">
+            ${drawClockSVG(h, m, !drawMode)}
+            <div style="font-size:12pt; font-weight:700; color:var(--primary);">
+              ${drawMode ? `Desenhe: ${timeStr}` : 'Que horas são?'}
+            </div>
+            ${!drawMode ? '<div style="width:28mm; border-bottom:1.5px solid #333; height:6mm;"></div>' : ''}
+          </div>`);
+        }
+        addAns(num, 2, ansList.join(' | '));
+        container.appendChild(makeA4Page('mod2', 'Módulo II • Percepção Temporal', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Leitura e Desenho de Relógios</span></div>
+            <p class="act-inst">Nos relógios de cima, escreva a hora marcada. Nos de baixo, desenhe os ponteiros correspondentes:</p>
+            <div class="clock-grid" style="margin-top:3mm;">${clocks.join('')}</div>
+          </div>
+        `));
+      }
+
+      // #091–#100 Atenção Seletiva / Cancelamento (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 91 + i + j;
+          const targets = ['A', '7', 'E', '3', 'O', '9', 'M', '5', 'S', '2'];
+          const pool = ['A', 'B', 'C', 'E', 'M', 'O', 'S', '2', '3', '5', '7', '9'];
+          const target = targets[i + j];
+          const items = Array.from({ length: 48 }, () => rng() < 0.25 ? target : pick(rng, pool));
+          const count = items.filter(x => x === target).length;
+          addAns(num, 2, `Alvo "${target}" aparece ${count} vezes`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Atenção Seletiva: Circule o "${target}"</span></div>
+              <p class="act-inst">Encontre e circule TODAS as ocorrências de <strong>${target}</strong> na grade abaixo:</p>
+              <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:1.5mm; font-size:13pt; font-weight:700; text-align:center;">
+                ${items.map(ch => `<div style="border:1px solid var(--border-soft); padding:2.2mm 0; border-radius:1.5mm;">${ch}</div>`).join('')}
+              </div>
+              <div style="font-size:12pt; margin-top:2mm; font-weight:700;">Total encontrado: _______</div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod2', 'Módulo II • Atenção Seletiva', `#${pad3(91 + i)}–#${pad3(92 + i)}`, body));
+      }
+
+      /* =========================================================================
+         MÓDULO III — LINGUAGEM E CONHECIMENTOS GERAIS (#101–#150)
+         ========================================================================= */
+      addModuleOpening(2);
+
+      // #101–#112 Ditados Populares Brasileiros (5 por atividade = 60 frases únicas!)
+      for (let i = 0; i < 12; i++) {
+        const num = 101 + i;
+        const slice = PROVERBS.slice(i * 5, i * 5 + 5);
+        const bank = shuffle(rng, slice.map(s => s[1]));
+        addAns(num, 3, slice.map(s => s[1]).join(', '));
+        container.appendChild(makeA4Page('mod3', 'Módulo III • Linguagem & Cultura', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Complete os Ditados Populares</span></div>
+            <p class="act-inst">Complete cada frase usando uma palavra do quadro de apoio abaixo:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:3mm; background:var(--gold-soft); border:1.5px solid var(--gold); padding:3mm; border-radius:2.5mm; justify-content:center;">
+              ${bank.map(w => `<span style="background:#fff; padding:1.5mm 4mm; border-radius:99px; font-weight:700; color:var(--primary); border:1px solid var(--gold-light);">${w}</span>`).join('')}
+            </div>
+            <div class="question-list" style="margin-top:4mm; gap:6mm;">
+              ${slice.map((s, idx) => `<div style="font-size:13.5pt; line-height:1.6;"><strong>${idx + 1}.</strong> ${s[0].replace('___', '__________________')}.</div>`).join('')}
+            </div>
+          </div>
+        `));
+      }
+
+      // #113–#124 Acrósticos / Stop Cognitivo (2 por página)
+      for (let i = 0; i < 12; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 113 + i + j;
+          const letter = STOP_LETTERS[i + j];
+          addAns(num, 3, `Ex.: ${STOP_EXAMPLES[letter]}`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head">
+                <span class="act-num">#${pad3(num)}</span>
+                <span class="act-title">Stop Cognitivo — Letra <span style="background:var(--primary);color:#E2C275;padding:0.5mm 3.5mm;border-radius:2mm;">${letter}</span></span>
+              </div>
+              <p class="act-inst">Escreva uma palavra que comece com a letra <strong>${letter}</strong> para cada categoria:</p>
+              <table class="toc-table">
+                <tbody>
+                  ${['Fruta', 'Animal', 'Cidade / País', 'Objeto', 'Nome de Pessoa', 'Alimento'].map(cat => `<tr><td style="width:42mm;font-weight:700;color:var(--primary);">${cat}</td><td></td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod3', 'Módulo III • Fluência Verbal', `#${pad3(113 + i)}–#${pad3(114 + i)}`, body));
+      }
+
+      // #125–#134 Palavras Cruzadas Simples Reais (1 por página)
+      for (let i = 0; i < 10; i++) {
+        const num = 125 + i;
+        const cw = CROSSWORD_BANK[i];
+        const map = Array.from({ length: cw.size }, () => Array(cw.size).fill(null));
+        const nums = Array.from({ length: cw.size }, () => Array(cw.size).fill(0));
+        cw.words.forEach(wd => {
+          nums[wd.r][wd.c] = wd.n;
+          for (let k = 0; k < wd.w.length; k++) {
+            const rr = wd.d === 'H' ? wd.r : wd.r + k;
+            const cc = wd.d === 'H' ? wd.c + k : wd.c;
+            map[rr][cc] = wd.w[k];
+          }
+        });
+        addAns(num, 3, cw.words.map(w => `${w.n}${w.d}: ${w.w}`).join(' • '));
+        let cellsHTML = '';
+        for (let r = 0; r < cw.size; r++) {
+          for (let c = 0; c < cw.size; c++) {
+            const isBlack = map[r][c] === null;
+            cellsHTML += `<div class="cw-cell ${isBlack ? 'black' : ''}">${nums[r][c] ? `<span class="cw-num">${nums[r][c]}</span>` : ''}</div>`;
+          }
+        }
+        container.appendChild(makeA4Page('mod3', 'Módulo III • Palavras Cruzadas', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Palavras Cruzadas: ${cw.title}</span></div>
+            <p class="act-inst">Preencha os quadradinhos com uma letra em cada espaço usando as dicas abaixo:</p>
+            <div class="cw-grid" style="grid-template-columns:repeat(${cw.size}, 13mm); width:${cw.size * 13}mm; margin:4mm auto;">${cellsHTML}</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; font-size:12pt; margin-top:2mm;">
+              <div class="q-item"><strong>Horizontais (→)</strong><br/>${cw.words.filter(w => w.d === 'H').map(w => `${w.n}. ${w.clue}`).join('<br/>')}</div>
+              <div class="q-item"><strong>Verticais (↓)</strong><br/>${cw.words.filter(w => w.d === 'V').map(w => `${w.n}. ${w.clue}`).join('<br/>')}</div>
+            </div>
+          </div>
+        `));
+      }
+
+      // #135–#142 Anagramas (2 por página)
+      for (let i = 0; i < 8; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 135 + i + j;
+          const set = ANAGRAM_SETS[i + j];
+          addAns(num, 3, set.map(s => s[0]).join(', '));
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Desembaralhe as Letras</span></div>
+              <div class="question-list">
+                ${set.map(([w, clue]) => {
+                  const scr = shuffle(rng, w.split('')).join(' ');
+                  return `<div class="q-item" style="display:flex;justify-content:space-between;align-items:center;">
+                    <div><strong style="letter-spacing:3px;color:var(--primary);font-size:14pt;">${scr}</strong><br/><span style="font-size:10.5pt;color:var(--text-muted);">Dica: ${clue}</span></div>
+                    <div style="width:45mm;border-bottom:1.5px solid #333;height:7mm;"></div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod3', 'Módulo III • Formação de Palavras', `#${pad3(135 + i)}–#${pad3(136 + i)}`, body));
+      }
+
+      // #143–#150 Palavra Intrusa & Antônimos (2 por página)
+      for (let i = 0; i < 8; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 143 + i + j;
+          const intr = INTRUDER_SETS[i + j];
+          const ant = ANTONYMS_LIST[i + j];
+          addAns(num, 3, `Intrusa: ${intr.ans} • Antônimo de ${ant[0]}: ${ant[1]}`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Palavra Intrusa & Antônimo</span></div>
+              <p class="act-inst">1) Circule a palavra que <strong>NÃO pertence</strong> ao grupo "${intr.group}":</p>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;">
+                ${shuffle(rng, intr.items).map(w => `<div style="border:1.5px solid var(--border-soft);padding:3mm;text-align:center;font-weight:700;border-radius:2mm;">${w}</div>`).join('')}
+              </div>
+              <p class="act-inst" style="margin-top:3mm;">2) Escreva o <strong>contrário (antônimo)</strong> de <strong>${ant[0]}</strong>:</p>
+              <div class="write-line"></div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod3', 'Módulo III • Categorização', `#${pad3(143 + i)}–#${pad3(144 + i)}`, body));
+      }
+
+      /* =========================================================================
+         MÓDULO IV — RACIOCÍNIO LÓGICO E CÁLCULO (#151–#200)
+         ========================================================================= */
+      addModuleOpening(3);
+
+      // #151–#162 Sudokus 4x4 (2 por página)
+      for (let i = 0; i < 12; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 151 + i + j;
+          const s = generateSudoku(rng, 4, 8);
+          addAns(num, 4, 'Sudoku 4×4', renderSudokuHTML(s.sol, 4, 6.2, true));
+          body += `
+            <div class="activity-card" id="act-${num}" style="align-items:center;">
+              <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Sudoku 4×4 — Iniciante</span></div>
+              <p class="act-inst" style="width:100%;">Complete com números de <strong>1 a 4</strong> sem repetir na linha, coluna ou bloco:</p>
+              ${renderSudokuHTML(s.puzzle, 4, 18)}
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod4', 'Módulo IV • Sudoku 4×4', `#${pad3(151 + i)}–#${pad3(152 + i)}`, body));
+      }
+
+      // #163–#174 Sudokus 6x6 (2 por página)
+      for (let i = 0; i < 12; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 163 + i + j;
+          const s = generateSudoku(rng, 6, 18);
+          addAns(num, 4, 'Sudoku 6×6', renderSudokuHTML(s.sol, 6, 4.8, true));
+          body += `
+            <div class="activity-card" id="act-${num}" style="align-items:center;">
+              <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Sudoku 6×6 — Intermediário</span></div>
+              <p class="act-inst" style="width:100%;">Complete com números de <strong>1 a 6</strong> sem repetir:</p>
+              ${renderSudokuHTML(s.puzzle, 6, 13)}
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod4', 'Módulo IV • Sudoku 6×6', `#${pad3(163 + i)}–#${pad3(164 + i)}`, body));
+      }
+
+      // #175–#180 Sudokus 9x9 (1 por página)
+      for (let i = 0; i < 6; i++) {
+        const num = 175 + i;
+        const s = generateSudoku(rng, 9, 44);
+        addAns(num, 4, 'Sudoku 9×9', renderSudokuHTML(s.sol, 9, 3.6, true));
+        container.appendChild(makeA4Page('mod4', 'Módulo IV • Sudoku 9×9', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}" style="align-items:center; justify-content:center;">
+            <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Sudoku 9×9 — Desafio</span></div>
+            <p class="act-inst" style="width:100%;">Complete a grade com algarismos de <strong>1 a 9</strong> sem repetir na mesma linha, coluna ou quadrante 3×3:</p>
+            <div style="margin:6mm auto;">${renderSudokuHTML(s.puzzle, 9, 15.5)}</div>
+          </div>
+        `));
+      }
+
+      // #181–#190 Sequências Numéricas (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 181 + i + j;
+          const seqs = [];
+          const ansList = [];
+          for (let k = 0; k < 4; k++) {
+            const start = randInt(rng, 2, 15);
+            const step = pick(rng, [2, 3, 4, 5, 10]);
+            const arr = [start, start + step, start + step * 2, start + step * 3];
+            const ans = start + step * 4;
+            ansList.push(ans);
+            seqs.push(`<div class="q-item" style="font-size:15pt;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;">
+              <span>${arr.join('  —  ')}  —</span>
+              <span style="border:2px solid var(--primary);padding:0 5mm;border-radius:1.5mm;background:#fff;">&nbsp;&nbsp;</span>
+            </div>`);
+          }
+          addAns(num, 4, ansList.join(', '));
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Sequências Numéricas</span></div>
+              <p class="act-inst">Descubra a regra de cada sequência e escreva o próximo número:</p>
+              <div class="question-list">${seqs.join('')}</div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod4', 'Módulo IV • Lógica Numérica', `#${pad3(181 + i)}–#${pad3(182 + i)}`, body));
+      }
+
+      // #191–#200 Cálculos Práticos e Operações com Lacunas (2 por página)
+      for (let i = 0; i < 10; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 191 + i + j;
+          const eqs = [];
+          const ans = [];
+          for (let k = 0; k < 4; k++) {
+            const a = randInt(rng, 3, 18);
+            const b = randInt(rng, 2, 15);
+            ans.push(b);
+            eqs.push(`<div class="q-item" style="font-size:15pt;font-weight:700;">${a} + [ &nbsp; ] = ${a + b}</div>`);
+          }
+          const price = randInt(rng, 6, 18);
+          const change = 20 - price;
+          ans.push(`R$ ${change},00`);
+          addAns(num, 4, ans.join(' | '));
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Cálculos Práticos do Dia a Dia</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;">${eqs.join('')}</div>
+              <div class="q-item" style="margin-top:2mm;font-size:12.5pt;">
+                <strong>Desafio do Troco:</strong> Você comprou frutas por <strong>R$ ${price},00</strong> e pagou com uma nota de <strong>R$ 20,00</strong>. Quanto recebe de troco?
+                <div style="margin-top:2mm;font-weight:700;">Resposta: R$ __________,00</div>
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod4', 'Módulo IV • Cálculo Prático', `#${pad3(191 + i)}–#${pad3(192 + i)}`, body));
+      }
+
+      /* =========================================================================
+         MÓDULO V — COORDENAÇÃO MOTORA & FUNÇÕES EXECUTIVAS (#201–#250)
+         ========================================================================= */
+      addModuleOpening(4);
+
+      // #201–#212 Labirintos Vetoriais em SVG (1 por página)
+      for (let i = 0; i < 12; i++) {
+        const num = 201 + i;
+        const size = Math.min(10, 6 + Math.floor(i / 3));
+        const maze = generateMaze(rng, size);
+        addAns(num, 5, 'Caminho traçado', renderMazeSVG(maze, 100, true));
+        container.appendChild(makeA4Page('mod5', 'Módulo V • Labirinto Vetorial', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}" style="align-items:center;">
+            <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Labirinto (${size}×${size})</span></div>
+            <p class="act-inst" style="width:100%;">Trace o caminho de <strong>INÍCIO</strong> (canto superior esquerdo) até o <strong>FIM</strong> (canto inferior direito):</p>
+            <div style="margin-top:4mm; width:100%; display:flex; justify-content:center;">${renderMazeSVG(maze, 420, false)}</div>
+          </div>
+        `));
+      }
+
+      // #213–#224 Ligue os Pontos (1 por página)
+      for (let i = 0; i < 12; i++) {
+        const num = 213 + i;
+        const shape = DOT_SHAPES[i % DOT_SHAPES.length];
+        const dots = shape.pts.map(([x, y], idx) => `
+          <circle cx="${x}" cy="${y}" r="2.2" fill="#6E1423"/>
+          <text x="${x + 3.5}" y="${y + 2}" font-size="5" font-weight="700" fill="#1E1714">${idx + 1}</text>
+        `).join('');
+        const poly = shape.pts.map(p => p.join(',')).join(' ');
+        addAns(num, 5, shape.name, `<svg viewBox="0 0 100 100" width="22mm"><polygon points="${poly}" fill="#FBF4E4" stroke="#6E1423" stroke-width="2"/></svg>`);
+        container.appendChild(makeA4Page('mod5', 'Módulo V • Coordenação Motora', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}" style="align-items:center;">
+            <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Ligue os Pontos Numerados</span></div>
+            <p class="act-inst" style="width:100%;">Ligue os números de <strong>1 até ${shape.pts.length}</strong> em ordem para revelar o desenho:</p>
+            <svg viewBox="0 0 100 100" width="140mm" height="140mm" style="background:#FFF; border:1.5px dashed var(--border-soft); border-radius:3mm; margin-top:4mm;">${dots}</svg>
+          </div>
+        `));
+      }
+
+      // #225–#234 Simetria em Grade Quadriculada (1 por página)
+      for (let i = 0; i < 10; i++) {
+        const num = 225 + i;
+        addAns(num, 5, 'Espelhar exatamente o lado esquerdo à direita do eixo tracejado');
+        let cells = '';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const fill = (c < 3 && ((r + c + i) % 3 === 0));
+            const borderR = c === 2 ? 'border-right:3px dashed var(--primary);' : '';
+            cells += `<div style="aspect-ratio:1/1;border:1px solid #d5c7b2;background:${fill ? '#6E1423' : '#fff'};${borderR}"></div>`;
+          }
+        }
+        container.appendChild(makeA4Page('mod5', 'Módulo V • Percepção Espacial', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}" style="align-items:center;">
+            <div class="act-head" style="width:100%;"><span class="act-num">#${pad3(num)}</span><span class="act-title">Complete a Simetria</span></div>
+            <p class="act-inst" style="width:100%;">Pinte os quadradinhos do lado direito para espelhar exatamente o desenho da esquerda:</p>
+            <div style="display:grid;grid-template-columns:repeat(6,22mm);width:132mm;margin-top:6mm;border:2px solid var(--primary);">${cells}</div>
+          </div>
+        `));
+      }
+
+      // #235–#242 Tracejados e Caligrafia Motora (1 por página)
+      const TRACE_PATHS = [
+        'M 10,30 Q 40,5 70,30 T 130,30 T 190,30',
+        'M 10,45 L 40,15 L 70,45 L 100,15 L 130,45 L 160,15 L 190,45',
+        'M 10,40 C 35,5 65,5 90,40 C 115,75 145,75 170,40',
+        'M 10,45 L 35,45 L 35,15 L 65,15 L 65,45 L 95,45 L 95,15 L 125,15 L 125,45 L 190,45'
+      ];
+      for (let i = 0; i < 8; i++) {
+        const num = 235 + i;
+        const p = TRACE_PATHS[i % TRACE_PATHS.length];
+        addAns(num, 5, 'Exercício de firmeza motora livre');
+        const rows = Array.from({ length: 4 }, () => `
+          <svg viewBox="0 0 200 60" width="100%" style="background:#FFF; border:1px solid var(--border-soft); border-radius:2mm;">
+            <path d="${p}" fill="none" stroke="#999" stroke-width="2.5" stroke-dasharray="6,5" stroke-linecap="round"/>
+            <circle cx="10" cy="${i % 2 === 0 ? 30 : 45}" r="4" fill="#2E7D32"/>
+          </svg>
+        `).join('');
+        container.appendChild(makeA4Page('mod5', 'Módulo V • Caligrafia Motora', `Ativ. #${pad3(num)}`, `
+          <div class="activity-card" id="act-${num}">
+            <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Traçado Firme e Controle Motor</span></div>
+            <p class="act-inst">A partir do <strong>ponto verde</strong>, cubra o tracejado devagar, sem tirar o lápis do papel:</p>
+            <div style="display:flex; flex-direction:column; gap:5mm; margin-top:4mm;">${rows}</div>
+          </div>
+        `));
+      }
+
+      // #243–#250 Funções Executivas — Ordenação de Tarefas (2 por página)
+      for (let i = 0; i < 8; i += 2) {
+        let body = '';
+        for (let j = 0; j < 2; j++) {
+          const num = 243 + i + j;
+          const task = EXECUTIVE_TASKS[(i + j) % EXECUTIVE_TASKS.length];
+          const scrambled = shuffle(rng, task.steps.map((s, idx) => ({ s, order: idx + 1 })));
+          addAns(num, 5, `Ordem: ${scrambled.map(x => x.order).join('-')}`);
+          body += `
+            <div class="activity-card" id="act-${num}">
+              <div class="act-head"><span class="act-num">#${pad3(num)}</span><span class="act-title">Organize as Etapas: ${task.title}</span></div>
+              <p class="act-inst">Numere de <strong>1 a 5</strong> na ordem correta em que a tarefa deve ser realizada:</p>
+              <div class="question-list">
+                ${scrambled.map(x => `<div class="q-item" style="display:flex;align-items:center;gap:3mm;">
+                  <span style="width:9mm;height:9mm;border:2px solid var(--primary);display:inline-block;background:#fff;border-radius:1.5mm;flex-shrink:0;"></span>
+                  <span>${x.s}</span>
+                </div>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(makeA4Page('mod5', 'Módulo V • Funções Executivas', `#${pad3(243 + i)}–#${pad3(244 + i)}`, body));
+      }
+
+      /* =========================================================================
+         GABARITO COMPLETO SINCRONIZADO (#001 a #250)
+         ========================================================================= */
+      if (state.includeAnswers) {
+        container.appendChild(makeA4Page('answers', 'Consulta Rápida', 'Gabarito Completo', `
+          <div class="module-divider">
+            <div class="roman">RESPOSTAS SINCRONIZADAS</div>
+            <h2>Gabarito Completo</h2>
+            <div class="range-badge">Atividades #001 a #250</div>
+            <p class="mod-desc">Todas as respostas abaixo foram geradas automaticamente a partir da Semente <strong>#${state.seed}</strong>, incluindo soluções visuais de Caça-Palavras, Sudokus e Labirintos.</p>
+          </div>
+        `, 'answers-start'));
+
+        const perPage = 18;
+        for (let i = 0; i < state.answers.length; i += perPage) {
+          const chunk = state.answers.slice(i, i + perPage);
+          const cards = chunk.map(a => `
+            <div class="ans-card">
+              <strong class="num">#${pad3(a.num)} (Mód. ${a.module}):</strong> ${a.short}
+              ${a.html ? `<div style="margin-top:1mm;">${a.html}</div>` : ''}
+            </div>
+          `).join('');
+          container.appendChild(makeA4Page('answers', 'Gabarito Completo', `#${pad3(chunk[0].num)}–#${pad3(chunk[chunk.length - 1].num)}`, `
+            <div class="ans-grid-3">${cards}</div>
+          `));
+        }
+      }
+
+      /* ---- NUMERAR PÁGINAS & ATUALIZAR SUMÁRIO ---- */
+      applyPaginationAndFilter();
+    }
+
+    function applyPaginationAndFilter() {
+      const pages = Array.from(document.querySelectorAll('.a4-page'));
+      const filter = document.getElementById('selectFilter').value;
+      let visibleIdx = 0;
+
+      pages.forEach((p, idx) => {
+        const realPageNum = idx + 1;
+        p.classList.toggle('is-odd', realPageNum % 2 === 1);
+        p.classList.toggle('is-even', realPageNum % 2 === 0);
+
+        const numEl = p.querySelector('.page-num');
+        if (numEl) numEl.textContent = `Pág. ${realPageNum}`;
+
+        const brandEl = p.querySelector('.brand-foot');
+        if (brandEl) brandEl.textContent = state.brand;
+
+        // TOC anchors
+        MODULE_META.forEach(m => {
+          if (p.classList.contains(`mod-start-${m.id}`)) {
+            const tocCell = document.getElementById(`toc-pg-${m.id}`);
+            if (tocCell) tocCell.textContent = `Pág. ${realPageNum}`;
+          }
+        });
+        if (p.classList.contains('answers-start')) {
+          const tocAns = document.getElementById('toc-pg-answers');
+          if (tocAns) tocAns.textContent = `Pág. ${realPageNum}`;
+        }
+
+        const sec = p.getAttribute('data-section');
+        const show = filter === 'all' || sec === filter;
+        p.classList.toggle('hidden-filter', !show);
+        if (show) visibleIdx++;
+      });
+
+      document.getElementById('statPages').textContent = pages.length;
+      document.getElementById('statusToast').textContent =
+        `Edição Seed #${state.seed} • ${pages.length} páginas A4 (${visibleIdx} visíveis).`;
+    }
+
+    /* =========================================================================
+       7. EVENTOS DA INTERFACE
+       ========================================================================= */
+    document.getElementById('btnNewSeed').addEventListener('click', () => {
+      state.seed = Math.floor(Math.random() * 900000) + 1000;
+      document.getElementById('inputSeed').value = state.seed;
+      buildWorkbook();
+    });
+
+    document.getElementById('btnRebuild').addEventListener('click', () => {
+      state.seed = parseInt(document.getElementById('inputSeed').value, 10) || 2026;
+      buildWorkbook();
+    });
+
+    ['inputTitle', 'inputSubtitle', 'inputBrand'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.title = document.getElementById('inputTitle').value;
+        state.subtitle = document.getElementById('inputSubtitle').value;
+        state.brand = document.getElementById('inputBrand').value;
+        buildWorkbook();
+      });
+    });
+
+    document.getElementById('btnThemeColor').addEventListener('click', (e) => {
+      document.body.classList.remove('theme-bw');
+      e.target.classList.add('active');
+      document.getElementById('btnThemeBW').classList.remove('active');
+    });
+
+    document.getElementById('btnThemeBW').addEventListener('click', (e) => {
+      document.body.classList.add('theme-bw');
+      e.target.classList.add('active');
+      document.getElementById('btnThemeColor').classList.remove('active');
+    });
+
+    document.getElementById('chkMirror').addEventListener('change', (e) => {
+      document.body.classList.toggle('mirror-margins', e.target.checked);
+    });
+
+    document.getElementById('chkMandalas').addEventListener('change', (e) => {
+      state.includeMandalas = e.target.checked;
+      buildWorkbook();
+    });
+
+    document.getElementById('chkAnswers').addEventListener('change', (e) => {
+      state.includeAnswers = e.target.checked;
+      buildWorkbook();
+    });
+
+    document.getElementById('selectFilter').addEventListener('change', applyPaginationAndFilter);
+
+    document.getElementById('inputZoom').addEventListener('input', (e) => {
+      const z = e.target.value;
+      document.getElementById('zoomLabel').textContent = `${z}%`;
+      document.documentElement.style.setProperty('--zoom', (z / 100).toFixed(2));
+    });
+
+    document.getElementById('btnJump').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('inputJump').value, 10);
+      if (!num || num < 1 || num > 250) return;
+      document.getElementById('selectFilter').value = 'all';
+      applyPaginationAndFilter();
+      const target = document.getElementById(`act-${num}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    window.addEventListener('load', buildWorkbook);
+
+    /* =========================================================================
+       8. SISTEMA RESILIENTE DE IMPRESSÃO, DOWNLOAD E EXPORTAÇÃO (A4)
+       ========================================================================= */
+    function showToast(msg) {
+      const t = document.getElementById('toastPopup');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    function openModal(title, desc, htmlCode = '') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').innerHTML = desc;
+      const ta = document.getElementById('modalTextarea');
+      const copyBtn = document.getElementById('btnModalCopy');
+      if (htmlCode) {
+        ta.value = htmlCode;
+        ta.style.display = 'block';
+        copyBtn.style.display = 'inline-flex';
+      } else {
+        ta.style.display = 'none';
+        copyBtn.style.display = 'none';
+      }
+      document.getElementById('exportModal').classList.add('open');
+    }
+
+    document.getElementById('btnModalClose').addEventListener('click', () => {
+      document.getElementById('exportModal').classList.remove('open');
+    });
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('✅ Código HTML copiado para a área de transferência!'),
+          () => legacyCopy(text)
+        );
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      try {
+        const ta = document.getElementById('modalTextarea');
+        ta.style.display = 'block';
+        ta.value = text;
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        showToast(ok ? '✅ Código HTML copiado!' : 'Selecione o texto e pressione Ctrl+C / Copiar.');
+      } catch (e) {
+        showToast('Selecione o texto manualmente e copie.');
+      }
+    }
+
+    document.getElementById('btnModalCopy').addEventListener('click', () => {
+      copyTextFallback(document.getElementById('modalTextarea').value);
+    });
+
+    function buildFrozenPrintableHTML() {
+      const styleTag = document.querySelector('style').innerHTML;
+      const bodyClasses = document.body.className.replace('print-preview-only', '').trim();
+      const visiblePages = Array.from(document.querySelectorAll('.a4-page'))
+        .filter(p => !p.classList.contains('hidden-filter'))
+        .map(p => p.outerHTML)
+        .join('\n');
+
+      return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${state.title} — Versão para Impressão A4</title>
+  <style>
+    ${styleTag}
+    body { background: #e9e2d6; padding: 0; margin: 0; }
+    .frozen-bar {
+      position: sticky; top: 0; z-index: 999; background: #1b1412; color: #FCF9F2;
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; border-bottom: 2px solid #C49735;
+      font-family: Arial, sans-serif;
+    }
+    .frozen-bar button {
+      background: linear-gradient(135deg, #8d1f32, #6E1423); color: #FCF9F2;
+      border: 1.5px solid #C49735; border-radius: 8px; padding: 10px 18px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .frozen-pages {
+      display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 10px 40px;
+    }
+    @media print {
+      .frozen-bar { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .frozen-pages { display: block !important; padding: 0 !important; gap: 0 !important; }
+    }
+  </style>
+</head>
+<body class="${bodyClasses}">
+  <div class="frozen-bar no-print">
+    <div>
+      <strong>${state.title}</strong> — Seed #${state.seed}<br/>
+      <span style="font-size:12px;color:#e6d7c3;">Ative "Gráficos de segundo plano", "Margens: Nenhuma" e escala 100%. No iPhone: Compartilhar → Opções → PDF.</span>
+    </div>
+    <button onclick="try{window.focus();window.print();}catch(e){alert('Use Ctrl+P ou Compartilhar -> PDF');}">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+  <div class="frozen-pages">
+    ${visiblePages}
+  </div>
+</body>
+</html>`;
+    }
+
+    function triggerPrintSafe() {
+      try {
+        window.focus();
+        window.print();
+      } catch (e) {
+        // Fallback handled below
+      }
+      openModal(
+        '🖨️ Impressão / Salvar como PDF',
+        'A janela de impressão foi acionada.<br/><br/>' +
+        '<strong>Não abriu nada?</strong> Alguns aplicativos e visualizadores internos bloqueiam o comando <code>window.print()</code>. Nesse caso, use uma das alternativas que funcionam em qualquer celular ou computador:<br/>' +
+        '• <strong>Baixar HTML Pronto (Recomendado)</strong> e abrir no Chrome/Safari.<br/>' +
+        '• <strong>Abrir em Nova Guia</strong>.<br/>' +
+        '• <strong>Modo Impressão</strong> + <code>Ctrl+P</code> / <code>Cmd+P</code> (ou no iPhone: <em>Compartilhar → Opções → PDF</em>).'
+      );
+    }
+
+    document.getElementById('btnPrintPDF').addEventListener('click', triggerPrintSafe);
+    document.getElementById('btnMobilePrint').addEventListener('click', triggerPrintSafe);
+
+    document.getElementById('btnDownloadHTML').addEventListener('click', () => {
+      try {
+        const html = buildFrozenPrintableHTML();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'caderno_estimulacao_cognitiva_60_mais.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast('✅ Download iniciado! Abra o arquivo no Chrome ou Safari para salvar em PDF.');
+      } catch (err) {
+        const html = buildFrozenPrintableHTML();
+        openModal(
+          'Download bloqueado neste visualizador',
+          'Copie o código HTML pronto abaixo, salve como <code>caderno_60_mais.html</code> e abra no navegador para imprimir em PDF:',
+          html
+        );
+      }
+    });
+
+    document.getElementById('btnOpenNewTab').addEventListener('click', () => {
+      try {
+        const html = buildFrozenPrintableHTML();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          openModal(
+            'Pop-up bloqueado',
+            'O navegador impediu abrir uma nova guia automaticamente. Permita pop-ups ou clique em <strong>Baixar HTML Pronto</strong>.'
+          );
+        } else {
+          showToast('↗ Aberto em nova guia pronta para imprimir!');
+        }
+      } catch (err) {
+        showToast('Use o botão "Baixar HTML Pronto" ou "Copiar Código HTML".');
+      }
+    });
+
+    document.getElementById('btnCopyHTML').addEventListener('click', () => {
+      const html = buildFrozenPrintableHTML();
+      openModal(
+        '📋 Copiar Código HTML Pronto',
+        'Clique em <strong>Copiar Tudo</strong> abaixo para salvar seu caderno pronto para impressão A4 fora do editor:',
+        html
+      );
+    });
+
+    document.getElementById('btnTogglePrintMode').addEventListener('click', () => {
+      document.body.classList.add('print-preview-only');
+      showToast('Modo Impressão ativado (100%). Pressione Ctrl+P / Cmd+P ou Compartilhar → PDF.');
+    });
+
+    document.getElementById('btnExitPrintMode').addEventListener('click', () => {
+      document.body.classList.remove('print-preview-only');
+    });
+
+    document.getElementById('btnMobileMenu').addEventListener('click', () => {
+      document.querySelector('.sidebar').classList.toggle('mobile-collapsed');
+    });
+  </script>
+</body>
+</html>
